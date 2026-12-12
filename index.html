@@ -1,9 +1,25 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<link rel="preload" as="image" href="gorseller/forklift-gunbatimi-1200.webp" imagesrcset="gorseller/forklift-gunbatimi-1200.webp 1200w, gorseller/forklift-gunbatimi.webp 2400w" imagesizes="(max-width:600px) 88vw, min(1120px,74vw)" fetchpriority="high">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KEKO Ahmet İnşaat Malzemeleri</title>
+<meta name="description" content="Çimentodan boyaya bir yapının ihtiyaç duyduğu her şey. Erenler'deki depomuzdan şantiyenize aynı gün teslimat.">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="KEKO Ahmet İnşaat Malzemeleri">
+<meta property="og:title" content="KEKO Ahmet İnşaat Malzemeleri">
+<meta property="og:description" content="Çimentodan boyaya bir yapının ihtiyaç duyduğu her şey. Erenler'deki depomuzdan şantiyenize aynı gün teslimat.">
+<meta property="og:url" content="https://260051050.github.io/keko-ahmet/">
+<meta property="og:image" content="https://260051050.github.io/keko-ahmet/gorseller/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --kum:#F4F0E6;
@@ -83,7 +99,7 @@ h1,h2{font-family:var(--serif);font-weight:700}
 
 /* Neden biz */
 .nedenler{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.koyu-bant{background:linear-gradient(rgba(107,123,63,.9),rgba(107,123,63,.9)),url(gorseller/depo-koridor.jpg) center/cover;color:var(--kum);padding:72px 0}
+.koyu-bant{background:linear-gradient(rgba(107,123,63,.9),rgba(107,123,63,.9)),url(gorseller/depo-koridor.webp) center/cover;color:var(--kum);padding:72px 0}
 .koyu-bant h2{color:var(--beyaz)}
 .neden{padding:22px 24px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .neden .no{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--kum);color:var(--zeytin-koyu);font-weight:700;margin-bottom:12px}
@@ -99,9 +115,9 @@ h1,h2{font-family:var(--serif);font-weight:700}
 .nerede .ust p{color:var(--soluk);margin-top:8px}
 .alan{position:relative;width:min(1360px,calc(100vw - 48px));left:50%;transform:translateX(-50%)}
 .sahne{position:relative;width:min(760px,58%);margin:0 auto;aspect-ratio:1330/988;cursor:pointer;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.sahne video{pointer-events:none}
+.sahne video,.sahne canvas{pointer-events:none}
 .sahne.klavye:focus-visible{outline:2px solid var(--tugla);outline-offset:6px;border-radius:12px}
-.sahne video{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 26px 22px rgba(70,58,36,.22))}
+.sahne video,.sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 26px 22px rgba(70,58,36,.22))}
 .sahne .v-ac{opacity:0;transform:scale(.985);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .sahne.hazir .v-ac{opacity:1;transform:none}
 .sahne:not(.hazir){cursor:progress}
@@ -206,7 +222,7 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
 @media (max-width:900px){
   .nerede .izgara,.serit{grid-template-columns:1fr}
   footer .kap{grid-template-columns:1fr 1fr;gap:28px 24px}
-  .serit{background:linear-gradient(rgba(62,74,30,.88),rgba(62,74,30,.93)),url(gorseller/drone-santiye.jpg) center/cover;min-height:440px}
+  .serit{background:linear-gradient(rgba(62,74,30,.88),rgba(62,74,30,.93)),url(gorseller/drone-santiye-1200.webp) center/cover;min-height:440px}
   .serit .yazi{padding:64px var(--yan)}
   .serit .resim{display:none}
   .nedenler{grid-template-columns:1fr 1fr}
@@ -269,7 +285,7 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
       <div class="vitrin">
         <div class="cerceve">
           <div class="ekran">
-            <img src="gorseller/forklift-gunbatimi.jpg" alt="Gün batımında tuğla paletleri ve forklift">
+            <img src="gorseller/forklift-gunbatimi-1200.webp" srcset="gorseller/forklift-gunbatimi-1200.webp 1200w, gorseller/forklift-gunbatimi.webp 2400w" sizes="(max-width:600px) 88vw, min(1120px,74vw)" width="2400" height="1350" fetchpriority="high" decoding="async" alt="Gün batımında tuğla paletleri ve forklift">
             <div class="ust">
               <div class="yol">KEKO Ahmet İnşaat Malzemeleri › <b>Depo</b></div>
               <div class="baslik-satir">
@@ -292,8 +308,8 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
       </div>
       <div class="alan" id="alan">
         <div class="sahne" id="sahne" role="button" tabindex="0" aria-label="Duvarın katmanlarını açmak için tıklayın">
-          <video class="v-ac" src="gorseller/duvar-acilma.webm" poster="gorseller/duvar-ilk-kare.webp" muted playsinline preload="auto"></video>
-          <video class="v-kapa" src="gorseller/duvar-kapanma.webm" muted playsinline preload="auto"></video>
+          <video class="v-ac" src="gorseller/duvar-acilma.webm" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+          <video class="v-kapa" src="gorseller/duvar-kapanma.webm" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
           <svg class="katmanlar" viewBox="0 0 1330 988" preserveAspectRatio="none">
             <defs><filter id="parilti" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             <filter id="yumusak"><feGaussianBlur stdDeviation="5"/></filter>
@@ -355,7 +371,7 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
         <p>Malzemeyi seçin, adresi verin. Gerisini biz halledelim: yükleme, taşıma ve indirme bizden.</p>
         <span class="dugme">Teslimat bilgisi</span>
       </div>
-      <div class="resim"><img src="gorseller/drone-santiye.jpg" alt="Şantiyeye malzeme indiren kamyonet, yukarıdan görünüm"></div>
+      <div class="resim"><img src="gorseller/drone-santiye-1200.webp" srcset="gorseller/drone-santiye-1200.webp 1200w, gorseller/drone-santiye.webp 1920w" sizes="50vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Şantiyeye malzeme indiren kamyonet, yukarıdan görünüm"></div>
     </div>
   </section>
   </div>
@@ -391,6 +407,54 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   </div>
 </footer>
 
+<script src="hizli.js"></script>
+<script>
+/* Safari saydam WebM oynatamaz: duvarı, renk ve saydamlığı üst üste taşıyan MP4'ten WebGL ile çizer */
+(function(){
+  if(!window.KEKO||!KEKO.SAFARI)return;
+  const sahne=document.getElementById("sahne");
+  const VS="attribute vec2 p;varying vec2 uv;void main(){uv=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}";
+  const FS="precision mediump float;uniform sampler2D t;varying vec2 uv;void main(){vec3 c=texture2D(t,vec2(uv.x,uv.y*.5)).rgb;float a=texture2D(t,vec2(uv.x,.5+uv.y*.5)).r;gl_FragColor=vec4(c*a,a);}";
+  const ILK="url(gorseller/duvar-ilk-kare.webp) center/100% 100% no-repeat",SON="url(gorseller/duvar-son-kare.webp) center/100% 100% no-repeat";
+  [["v-ac","gorseller/duvar-acilma-safari.mp4",ILK,SON],["v-kapa","gorseller/duvar-kapanma-safari.mp4",SON,ILK]].forEach(([sinif,url,bas,son])=>{
+    const eski=sahne.querySelector("video."+sinif);if(!eski)return;
+    const c=document.createElement("canvas");c.className=sinif;c.width=1330;c.height=988;c.setAttribute("aria-hidden","true");
+    const gl=c.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false});
+    if(!gl)return;                                   // WebGL yoksa olduğu gibi kalsın
+    eski.replaceWith(c);
+    const derle=(tur,kod)=>{const s=gl.createShader(tur);gl.shaderSource(s,kod);gl.compileShader(s);return s};
+    const pr=gl.createProgram();gl.attachShader(pr,derle(gl.VERTEX_SHADER,VS));gl.attachShader(pr,derle(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const kp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(kp);gl.vertexAttribPointer(kp,2,gl.FLOAT,false,0,0);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+    [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
+    const v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
+    function ciz(){if(v.readyState<2)return;gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+    let donuyor=false;
+    // Sayfaya eklenmemiş videolarda "ended" her tarayıcıda gelmeyebilir: sona gelindiğini kendimiz bildiririz
+    let bittiDendi=false;
+    const bitir=()=>{if(bittiDendi)return;bittiDendi=true;donuyor=false;v.pause();c.dispatchEvent(new Event("ended"))};
+    function dongu(){ciz();if(v.duration&&v.currentTime>=v.duration-0.03)return bitir();if(!v.paused&&!v.ended)requestAnimationFrame(dongu);else donuyor=false}
+    v.addEventListener("play",()=>{bittiDendi=false;if(!donuyor){donuyor=true;requestAnimationFrame(dongu)}});
+    // Video açılamazsa (eski cihaz, kodek yok) duvarın kapalı/açık görselleri gösterilir
+    let yedek=false,konum=0;
+    if(sinif==="v-ac")c.style.background=bas;
+    v.addEventListener("loadeddata",()=>{c.style.background="";ciz()});
+    v.addEventListener("error",()=>{yedek=true;if(sinif==="v-ac")c.style.background=bas;c.dispatchEvent(new Event("canplaythrough"))});
+    v.addEventListener("ended",()=>{ciz();bitir()});
+    ["canplaythrough","seeked"].forEach(t=>v.addEventListener(t,()=>{ciz();c.dispatchEvent(new Event(t))}));
+    Object.defineProperties(c,{
+      currentTime:{get:()=>yedek?konum:v.currentTime,set:x=>{if(yedek){konum=x;c.style.background=x<=0?bas:son;setTimeout(()=>c.dispatchEvent(new Event("seeked")),0)}else v.currentTime=x}},
+      duration:{get:()=>yedek?1:v.duration},readyState:{get:()=>yedek?4:v.readyState},paused:{get:()=>yedek||v.paused||bittiDendi}});
+    c.play=()=>{if(yedek){konum=1;c.style.background=son;setTimeout(()=>c.dispatchEvent(new Event("ended")),60);return Promise.resolve()}return v.play()};
+    c.pause=()=>{if(!yedek)v.pause()};
+    let basladi=false;
+    c.load=()=>{if(basladi)return;basladi=true;KEKO.al(url).then(r=>{v.src=r.adres;v.load()})};
+  });
+})();
+</script>
 <script>
 (function(){
   const alan=document.getElementById("alan"),sahne=document.getElementById("sahne");
@@ -398,7 +462,7 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   const hedefler=[...sahne.querySelectorAll("polygon.hedef")],delik=document.getElementById("delikSekil");
   const cizgi=document.getElementById("cizgi"),cizgiYol=cizgi.querySelector("polyline"),cizgiNokta=cizgi.querySelector("circle");
   const kart=document.getElementById("kart"),durumYazi=document.getElementById("durumYazi");
-  const VW=1330,VH=988,ANK=[[254, 880], [254, 360], [474, 500], [664, 460], [864, 500], [1164, 390]],KART=[{"ad": "Temel ve döşeme", "aciklama": "Binanın taşıyıcı tabanı. Demir iskeletin üstüne çimentolu beton dökülür.", "urun": [["urunler/cimento.jpg", "Çimento"], ["urunler/demir.jpg", "İnşaat demiri"]]}, {"ad": "Duvar örgüsü", "aciklama": "Duvarın gövdesi. Tuğla ya da bims bloklar örgü harcıyla sıra sıra örülür.", "urun": [["urunler/tugla.jpg", "Tuğla"], ["urunler/bims.jpg", "Bims blok"], ["urunler/orgu-harci.jpg", "Örgü harcı"]]}, {"ad": "Kaba sıva", "aciklama": "Duvar yüzeyini düzeltir, sonraki katmanlar için sağlam bir zemin hazırlar.", "urun": [["urunler/siva.jpg", "Sıva harcı"]]}, {"ad": "Isı yalıtımı", "aciklama": "Levhalar duvara yapıştırılıp dübelle sabitlenir. Evin ısısı içeride kalır.", "urun": [["urunler/levha.jpg", "Yalıtım levhası"], ["urunler/aksesuar.jpg", "Dübel"]]}, {"ad": "Mantolama", "aciklama": "Levhaların üstü file gömülü harçla kaplanır. File yüzeyi güçlendirir, çatlamayı önler.", "urun": [["urunler/mantolama.jpg", "Mantolama harcı"], ["urunler/aksesuar.jpg", "File ve köşe profili"]]}, {"ad": "Dış cephe", "aciklama": "Son kat. Duvarı yağmura ve güneşe karşı korur, binaya rengini verir.", "urun": [["urunler/dis-boya.jpg", "Dış cephe boyası"]]}];
+  const VW=1330,VH=988,ANK=[[254, 880], [254, 360], [474, 500], [664, 460], [864, 500], [1164, 390]],KART=[{"ad": "Temel ve döşeme", "aciklama": "Binanın taşıyıcı tabanı. Demir iskeletin üstüne çimentolu beton dökülür.", "urun": [["urunler/cimento.webp", "Çimento"], ["urunler/demir.webp", "İnşaat demiri"]]}, {"ad": "Duvar örgüsü", "aciklama": "Duvarın gövdesi. Tuğla ya da bims bloklar örgü harcıyla sıra sıra örülür.", "urun": [["urunler/tugla.webp", "Tuğla"], ["urunler/bims.webp", "Bims blok"], ["urunler/orgu-harci.webp", "Örgü harcı"]]}, {"ad": "Kaba sıva", "aciklama": "Duvar yüzeyini düzeltir, sonraki katmanlar için sağlam bir zemin hazırlar.", "urun": [["urunler/siva.webp", "Sıva harcı"]]}, {"ad": "Isı yalıtımı", "aciklama": "Levhalar duvara yapıştırılıp dübelle sabitlenir. Evin ısısı içeride kalır.", "urun": [["urunler/levha.webp", "Yalıtım levhası"], ["urunler/aksesuar.webp", "Dübel"]]}, {"ad": "Mantolama", "aciklama": "Levhaların üstü file gömülü harçla kaplanır. File yüzeyi güçlendirir, çatlamayı önler.", "urun": [["urunler/mantolama.webp", "Mantolama harcı"], ["urunler/aksesuar.webp", "File ve köşe profili"]]}, {"ad": "Dış cephe", "aciklama": "Son kat. Duvarı yağmura ve güneşe karşı korur, binaya rengini verir.", "urun": [["urunler/dis-boya.webp", "Dış cephe boyası"]]}];
   const az=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let durum="kapali",secili=-1;
 
@@ -411,8 +475,10 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   let hazir=false;
   function hazirOl(){if(hazir)return;hazir=true;sahne.classList.add("hazir");}
   const bekle=v=>new Promise(r=>{if(v.readyState>=4)return r();v.addEventListener("canplaythrough",r,{once:true});v.addEventListener("error",r,{once:true});v.load();});
-  Promise.all([bekle(vAc),bekle(vKapa)]).then(hazirOl);
-  setTimeout(hazirOl,10000);
+  let yukleniyor=false;
+  function yukle(){if(yukleniyor)return;yukleniyor=true;Promise.all([bekle(vAc),bekle(vKapa)]).then(hazirOl);setTimeout(hazirOl,10000);}
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();yukle();}},{rootMargin:"900px 0px"}).observe(sahne);
+  addEventListener("load",()=>setTimeout(yukle,1200));
   function yaz(t){durumYazi.textContent=t;}
   function ac(){
     if(durum!=="kapali"||!hazir)return;

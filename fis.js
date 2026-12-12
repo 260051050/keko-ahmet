@@ -4,6 +4,7 @@
   const TL=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' ₺';
   let fis=[];
   try{fis=JSON.parse(localStorage.getItem(ANAHTAR))||[]}catch(e){fis=[]}
+  fis.forEach(k=>{if(k.foto)k.foto=k.foto.replace(/^urunler\/([a-z-]+)\.jpg$/,'urunler/$1.webp')});   // eski fişlerdeki görsel yolları
   const kaydet=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(fis))}catch(e){}};
   const bul=id=>fis.find(k=>k.id===id);
   const say=()=>fis.length;
@@ -95,7 +96,7 @@
     kart.addEventListener('click',e=>{
       const id=kart.dataset.id;
       if(e.target.closest('.ekle')){
-        fis.push({id,ad:kart.dataset.ad,birim:kart.dataset.birim,fiyat:+kart.dataset.fiyat,foto:kart.querySelector('img').getAttribute('src'),adet:1,kiralik:!!kart.dataset.kiralik});
+        fis.push({id,ad:kart.dataset.ad,birim:kart.dataset.birim,fiyat:+kart.dataset.fiyat,foto:(kart.querySelector('img').getAttribute('src')||kart.querySelector('img').dataset.src),adet:1,kiralik:!!kart.dataset.kiralik});
         kaydet();rozetGuncelle(true);kartlariGuncelle();return;
       }
       const b=e.target.closest('.adet button');if(b)degistir(id,+b.dataset.d);

@@ -1,9 +1,25 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<link rel="preload" as="image" href="gorseller/hero/kapak.webp" fetchpriority="high">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hakkımızda · KEKO Ahmet İnşaat Malzemeleri</title>
+<meta name="description" content="Erenler'deki depomuz, teslimat araçlarımız ve çalışma ilkelerimiz. 30 saniyelik tanıtım filmimizi izleyin.">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="KEKO Ahmet İnşaat Malzemeleri">
+<meta property="og:title" content="Hakkımızda · KEKO Ahmet İnşaat Malzemeleri">
+<meta property="og:description" content="Erenler'deki depomuz, teslimat araçlarımız ve çalışma ilkelerimiz. 30 saniyelik tanıtım filmimizi izleyin.">
+<meta property="og:url" content="https://260051050.github.io/keko-ahmet/hakkimizda.html">
+<meta property="og:image" content="https://260051050.github.io/keko-ahmet/gorseller/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --kum:#F4F0E6;
@@ -131,8 +147,8 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
 
 <main>
   <section class="tanitim" aria-label="Depomuzdan ve şantiyelerden kısa görüntüler">
-    <video class="kesit" muted playsinline preload="auto" aria-hidden="true"></video>
-    <video class="kesit" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="kesit" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    <video class="kesit" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
     <div class="tanitim-yazi">
       <span class="ust-etiket">Hakkımızda</span>
       <h1>Depomuz, aracımız, <em>ekibimiz.</em></h1>
@@ -213,26 +229,29 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   </div>
 </footer>
 
+<script src="hizli.js"></script>
 <script>
 (function(){
-  // Üst bölüm: 10 klipten rastgele 1-2 sn'lik kesitler, sert kesmelerle (her turda her klip bir kez)
   const azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Üst bölüm: rastgele 1-2 sn'lik kesitler, sert kesmelerle.
+  // Bir klip tamamen inmeden sıraya girmez; ilk klip gelir gelmez gösterim başlar, diğerleri arkada iner.
   (function(){
-    const KLIPLER=['depo-acilis','yola-cikis','vinc-palet','forklift','tugla-istif','cimento-torba','betoniyer','demir','yolda-kamyon','duvar-orme'];
     const v=[...document.querySelectorAll('.tanitim .kesit')], bolum=document.querySelector('.tanitim');
-    if(azHareket||v.length<2)return;
-    const sure={};let torba=[],son=null,aktif=0,zaman=null,gorunur=true,calisiyor=false;
+    if(azHareket||v.length<2||!window.KEKO)return;
+    const SURE={'yola-cikis':2};                       // diğer klipler 4 sn
+    const karistir=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+    const hazir=[];let torba=[],son=null,aktif=0,zaman=null,gorunur=true,calisiyor=false;
     const rnd=(a,b)=>a+Math.random()*(b-a);
     function sec(){
-      if(!torba.length){torba=[...KLIPLER];for(let i=torba.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[torba[i],torba[j]]=[torba[j],torba[i]]}if(torba[0]===son)torba.push(torba.shift())}
-      const k=torba.shift();son=k;const d=sure[k]||4,s=rnd(1,Math.min(2,d-.1));
-      return {k,s,bas:rnd(0,Math.max(0,d-s-.05))};
+      if(!torba.length){torba=karistir(hazir.slice());if(torba.length>1&&torba[0].k===son)torba.push(torba.shift())}
+      const c=torba.shift();son=c.k;
+      const d=SURE[c.k]||4,s=rnd(1,Math.min(2,d-.1));
+      return {...c,s,bas:rnd(0,Math.max(0,d-s-.05))};
     }
     function hazirla(el,c){
       return new Promise(res=>{
-        const yol='gorseller/hero/'+c.k+'.mp4';
-        const git=()=>{if(el.duration)sure[c.k]=el.duration;el.currentTime=Math.min(c.bas,Math.max(0,el.duration-c.s-.05));el.addEventListener('seeked',res,{once:true})};
-        if(!el.src.endsWith(yol)){el.src=yol;el.addEventListener('loadedmetadata',git,{once:true});el.load()}else git();
+        const git=()=>{el.currentTime=c.bas;el.addEventListener('seeked',res,{once:true})};
+        if(el.dataset.k!==c.k){el.dataset.k=c.k;el.src=c.adres;el.addEventListener('loadeddata',git,{once:true});el.load()}else git();
       });
     }
     async function kes(){
@@ -243,7 +262,15 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
       yeni.classList.add('gorunur');v[aktif].classList.remove('gorunur');v[aktif].pause();aktif=1-aktif;
       zaman=setTimeout(kes,c.s*1000);
     }
-    new IntersectionObserver(([g])=>{gorunur=g.isIntersecting;if(gorunur){if(!calisiyor)kes()}else{clearTimeout(zaman);calisiyor=false;v.forEach(x=>x.pause())}},{threshold:.1}).observe(bolum);
+    // İndirme sırası da rastgele; ilk klip yüksek öncelikle, gerisi sayfayı yavaşlatmadan
+    KEKO.bekle=(async()=>{
+      for(const [i,k] of karistir(KEKO.KLIPLER.slice()).entries()){
+        const r=await KEKO.al('gorseller/hero/'+k+'.'+KEKO.VIDEO,i===0?'high':'low');
+        hazir.push({k,adres:r.adres});torba.push(hazir[hazir.length-1]);
+        if(hazir.length===1&&gorunur&&!calisiyor)kes();
+      }
+    })();
+    new IntersectionObserver(([g])=>{gorunur=g.isIntersecting;if(gorunur){if(!calisiyor&&hazir.length)kes()}else{clearTimeout(zaman);calisiyor=false;v.forEach(x=>x.pause())}},{threshold:.1}).observe(bolum);
   })();
 
   const sayilar=[...document.querySelectorAll('[data-say]')];
