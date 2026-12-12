@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440">
+  <defs>
+    
+    <clipPath id="innerShieldClip">
+      <path d="M 200 46 L 348 100 L 348 215 C 348 308 278 368 200 402 C 122 368 52 308 52 215 L 52 100 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <path d="M 200 26 L 368 86 L 368 215 C 368 320 290 386 200 424 C 110 386 32 320 32 215 L 32 86 Z" fill="#103A5C" />
+  
+  
+  <path d="M 200 46 L 348 100 L 348 215 C 348 308 278 368 200 402 C 122 368 52 308 52 215 L 52 100 Z" fill="#FFFFFF" />
+
+  
+  <g clip-path="url(#innerShieldClip)">
+    
+    
+    <path d="M 76 196 L 200 104 L 246 138 L 246 112 L 270 112 L 270 156 L 324 196 L 296 196 L 200 125 L 104 196 Z" fill="#F26D13" />
+
+    
+    <g fill="#103A5C">
+      <rect x="184" y="148" width="13" height="13" />
+      <rect x="201" y="148" width="13" height="13" />
+      <rect x="184" y="165" width="13" height="13" />
+      <rect x="201" y="165" width="13" height="13" />
+    </g>
+
+    
+    <g transform="translate(115, 148) rotate(-32)">
+      
+      <rect x="-11" y="2" width="22" height="75" rx="4" fill="#FFFFFF" />
+      
+      <rect x="-7" y="4" width="14" height="70" rx="2" fill="#F26D13" />
+      
+      <path d="M -28 -14 L 16 -14 C 26 -14 34 -9 40 -1 C 30 -3 22 -2 16 2 L 16 6 L -16 6 L -16 2 L -28 2 Z" fill="#103A5C" />
+      <rect x="-33" y="-16" width="7" height="20" rx="1.5" fill="#103A5C" />
+    </g>
+
+    
+    <g transform="translate(285, 165) rotate(32)">
+      
+      <rect x="-13" y="-12" width="26" height="85" rx="6" fill="#FFFFFF" />
+      <circle cx="0" cy="-22" r="26" fill="#FFFFFF" />
+      
+      <rect x="-9" y="-10" width="18" height="80" rx="4" fill="#103A5C" />
+      
+      <path d="M -10 -42 A 22 22 0 1 0 10 -42 L 10 -22 L 0 -17 L -10 -22 Z" fill="#103A5C" />
+    </g>
+
+    
+    
+    <rect x="45" y="194" width="310" height="84" fill="#FFFFFF" />
+    
+    <text x="200" y="264" font-family="&#39;Arial Black&#39;, &#39;Montserrat&#39;, &#39;Segoe UI&#39;, Impact, sans-serif" font-weight="900" font-size="82" letter-spacing="4" text-anchor="middle" fill="#103A5C">KEKO</text>
+
+    
+    <g fill="#F26D13">
+      
+      <rect x="155" y="294" width="42" height="17" rx="1" />
+      <rect x="203" y="294" width="42" height="17" rx="1" />
+      
+      <rect x="132" y="316" width="42" height="17" rx="1" />
+      <rect x="179" y="316" width="42" height="17" rx="1" />
+      <rect x="226" y="316" width="42" height="17" rx="1" />
+      
+      <rect x="155" y="338" width="42" height="17" rx="1" />
+      <rect x="203" y="338" width="42" height="17" rx="1" />
+      
+      <rect x="179" y="360" width="42" height="16" rx="1" />
+    </g>
+
+  </g>
+</svg>
