@@ -3,7 +3,7 @@
    Video parça istekleri (Range) önbellekteki tam dosyadan karşılanır. */
 const DOSYA='keko-dosya-v1', SAYFA='keko-sayfa-v1';
 // Dört sayfa ve ortak dosyalar baştan önbelleğe alınır: hiç açılmamış sayfa da çevrimdışı açılır
-const TEMEL=['./','index.html','urunler.html','hakkimizda.html','iletisim.html','fis.css','fis.js','hizli.js','logo.svg'];
+const TEMEL=['./','index.html','urunler.html','hakkimizda.html','iletisim.html','404.html','fis.css','fis.js','hizli.js','logo.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(SAYFA).then(c=>c.addAll(TEMEL)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(![DOSYA,SAYFA].includes(k))await caches.delete(k);
@@ -32,7 +32,7 @@ self.addEventListener('fetch',e=>{
   if(istek.mode==='navigate'||/\.(html|css|js)$/.test(yol)||yol.endsWith('/')){
     e.respondWith((async()=>{
       try{const r=await fetch(istek);if(r.ok){const c=await caches.open(SAYFA);c.put(istek,r.clone())}return r}
-      catch(_){return (await caches.match(istek,{ignoreSearch:true}))||Response.error()}
+      catch(_){return (await caches.match(istek,{ignoreSearch:true}))||(istek.mode==='navigate'&&await caches.match('404.html'))||Response.error()}
     })());
     return;
   }
