@@ -22,39 +22,41 @@ img{display:block;max-width:100%}
 :root{--gen:1680px;--yan:clamp(20px,4vw,64px)}
 .kap{max-width:var(--gen);margin:0 auto;padding:0 var(--yan)}
 
-/* Üst bar: sayfayla aynı renk */
-header{background:var(--zeytin-koyu);color:var(--kum)}
-header .kap{display:flex;align-items:center;gap:14px;height:76px}
+/* Üst menü: ortada yüzen yarı saydam kapsül */
+header{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+nav{pointer-events:auto;display:flex;gap:clamp(18px,2.4vw,34px);padding:13px clamp(20px,2.6vw,32px);border-radius:999px;
+  background:rgba(244,240,230,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(40,44,28,.10);font-size:15px;font-weight:600;cursor:default;user-select:none}
+nav span{color:rgba(42,46,31,.62)}
+nav span.aktif{color:var(--metin)}
+
 .marka{display:flex;align-items:center;gap:12px;margin-right:auto}
 .marka img{height:46px}
 .marka b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.2}
 .marka small{display:block;font-size:12.5px;opacity:.75}
-nav{display:flex;gap:30px;font-size:15px;cursor:default;user-select:none}
-nav span{color:rgba(244,240,230,.72)}
-nav span.aktif{color:var(--beyaz);font-weight:600;position:relative}
-nav span.aktif::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:var(--kum)}
 
 /* Giriş: ortalanmış başlık, altta görsel */
 :root{--serif:Georgia,"Noto Serif","Droid Serif","Times New Roman",serif}
 h1,h2{font-family:var(--serif);font-weight:700}
-.giris{position:relative;min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:clamp(40px,7vh,88px) 0 clamp(24px,4vh,48px);overflow:hidden;
-  background:radial-gradient(42% 30% at 50% 62%,rgba(169,72,42,.09),rgba(169,72,42,0) 100%),linear-gradient(180deg,var(--kum) 0%,var(--kum) 40%,#ECE6D7 100%)}
-.giris .kap{width:100%;display:flex;flex-direction:column;align-items:center}
-.giris h1{font-size:clamp(38px,5.4vw,80px);line-height:1.04;letter-spacing:-.02em;max-width:15ch;animation:girisGel .9s cubic-bezier(.2,.8,.2,1) both}
-.giris h1 em{font-style:italic;font-weight:400;color:var(--tugla)}
-.giris p{font-size:clamp(16px,1.25vw,19px);color:#4E4D42;margin:clamp(14px,2.2vh,22px) auto clamp(20px,3vh,30px);max-width:560px;animation:girisGel .9s cubic-bezier(.2,.8,.2,1) both .08s}
-.dugmeler{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:girisGel .9s cubic-bezier(.2,.8,.2,1) both .16s}
+.giris{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;padding:clamp(108px,15vh,150px) 0 0;text-align:center;background:linear-gradient(180deg,var(--kum) 0%,var(--kum) 55%,#ECE6D7 100%)}
+.giris h1{font-size:clamp(46px,8.6vw,136px);line-height:.98;letter-spacing:-.035em;font-weight:400;animation:girisGel .9s cubic-bezier(.2,.8,.2,1) both}
+.giris h1 em{font-style:italic;color:var(--zeytin-koyu)}
+.vitrin{position:relative;margin-top:clamp(36px,7vh,72px)}
+.vitrin::before{content:"";position:absolute;left:0;right:0;top:min(180px,26%);bottom:-400px;border-radius:clamp(20px,2.4vw,32px);background:#8E9C6E}
+.cerceve{position:relative;width:min(1120px,74%);margin:0 auto;padding:clamp(8px,1vw,14px);border-radius:clamp(18px,2vw,30px);background:#1F2219;
+  box-shadow:0 30px 60px rgba(31,34,25,.28);animation:girisGel 1.1s cubic-bezier(.2,.8,.2,1) both .15s}
+.ekran{position:relative;aspect-ratio:3/2;border-radius:clamp(12px,1.4vw,20px);overflow:hidden;text-align:left;color:#fff}
+.ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ekran::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,30,20,.45) 0%,rgba(28,30,20,0) 45%)}
+.ekran .ust{position:absolute;z-index:1;left:clamp(16px,3.4%,40px);right:clamp(16px,3.4%,40px);top:clamp(14px,4%,36px)}
+.yol{font-size:clamp(10px,.9vw,13px);opacity:.8;letter-spacing:.01em}
+.yol b{font-weight:600;opacity:1}
+.baslik-satir{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-top:clamp(10px,2.4%,26px);padding-bottom:clamp(10px,2%,18px);border-bottom:1px solid rgba(255,255,255,.35)}
+.buyuk{display:flex;align-items:baseline;gap:clamp(8px,1.2vw,16px);font-family:var(--serif)}
+.buyuk strong{font-weight:400;font-size:clamp(34px,5vw,72px);line-height:1}
+.buyuk span{font-size:clamp(15px,1.8vw,26px)}
+.rozet{flex:none;font-size:clamp(10px,.95vw,13px);font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .dugme{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;cursor:default;user-select:none}
-.dugme.ana{background:var(--tugla);color:var(--beyaz)}
-.dugme.ikinci{border:1.5px solid var(--metin);color:var(--metin)}
-.giris-gorsel{display:block;height:auto;margin-top:clamp(18px,3vh,36px);
-  width:clamp(300px,min(820px,calc((100svh - 76px - 495px)*1.615)),92vw);
-  filter:drop-shadow(0 30px 26px rgba(70,58,36,.2));animation:girisGel 1.1s cubic-bezier(.2,.8,.2,1) both .25s}
-.ozet{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;list-style:none;margin-top:clamp(10px,2vh,22px);font-size:14px;color:#5C5B4E;animation:girisGel .9s ease both .4s}
-.ozet li{display:flex;align-items:center;gap:8px}
-.ozet li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--zeytin)}
-.ozet b{color:var(--metin);font-weight:700}
 @keyframes girisGel{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* Bölüm başlığı */
@@ -154,7 +156,7 @@ h1,h2{font-family:var(--serif);font-weight:700}
   .alan.gosteriyor .kart{display:block}
   .cizgi{display:none}
 }
-@media (prefers-reduced-motion:reduce){.giris h1,.giris p,.dugmeler,.giris-gorsel,.ozet{animation:none}.donen{animation-duration:3s}.sahne .v-ac,.katmanlar .golge,.isaret,.cizgi polyline,.kart{transition:none}.imlec,.halka,.isaret::after{animation:none}.halka{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.giris h1,.cerceve{animation:none}.donen{animation-duration:3s}.sahne .v-ac,.katmanlar .golge,.isaret,.cizgi polyline,.kart{transition:none}.imlec,.halka,.isaret::after{animation:none}.halka{opacity:.8}}
 
 /* Teslimat şeridi */
 /* Neden biz + teslimat birlikte tam bir ekran */
@@ -183,12 +185,15 @@ footer{background:#23261E;color:var(--kum);padding:44px 0 48px}
 .yapan .no{margin-left:10px;font-size:14px;color:rgba(244,240,230,.7);font-variant-numeric:tabular-nums}
 .kunye .uyari{text-align:right;font-size:12.5px;color:rgba(244,240,230,.45)}
 @media (max-width:700px){.kunye{grid-template-columns:1fr}.kunye .ders,.kunye .uyari{text-align:left}.kunye .ders{grid-row:3}.kunye .uyari{grid-row:4}}
-footer .kap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;font-size:14.5px}
+footer .kap{display:grid;grid-template-columns:1.3fr 1.2fr 1fr 1fr;gap:32px;font-size:14.5px}
 footer .marka img{height:40px}
 footer h4{font-size:14px;margin-bottom:10px}
 footer h4{color:var(--beyaz)}
 footer p,footer li{color:rgba(244,240,230,.75)}
 footer ul{list-style:none;display:grid;gap:4px}
+footer address{font-style:normal;color:rgba(244,240,230,.75);line-height:1.55}
+footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600;letter-spacing:.02em}
+.adim .tel{display:inline-block;margin-top:8px;font-weight:700;color:var(--zeytin-koyu);letter-spacing:.02em}
 .telif{font-size:13px;margin-top:16px}
 
 @media (max-width:900px),(max-height:700px){
@@ -196,7 +201,6 @@ footer ul{list-style:none;display:grid;gap:4px}
   .serit{min-height:400px}
 }
 @media (max-width:900px){
-  nav{display:none}
   .nerede .izgara,.serit,footer .kap{grid-template-columns:1fr}
   .serit{background:linear-gradient(rgba(62,74,30,.88),rgba(62,74,30,.93)),url(gorseller/drone-santiye.jpg) center/cover;min-height:440px}
   .serit .yazi{padding:64px var(--yan)}
@@ -215,9 +219,15 @@ footer ul{list-style:none;display:grid;gap:4px}
   .bolum-bas{flex-direction:column;align-items:start}
 }
 @media (max-width:600px){
-  .giris{min-height:0;padding:48px 0 28px}
-  .giris-gorsel{width:88vw}
-  .ozet{font-size:13px;gap:6px 18px}
+  .giris{height:auto;min-height:0;padding:96px 0 0}
+  .giris h1{line-height:1.14}
+  .vitrin{margin-top:24px;height:320px;overflow:hidden}
+  .vitrin::before{top:90px;bottom:0;border-radius:20px 20px 0 0}
+  .cerceve{width:88%;box-shadow:none}
+  .ekran{aspect-ratio:4/5}
+  .rozet{display:none}
+  .buyuk{flex-direction:column;gap:2px}
+  nav{gap:16px;padding:11px 18px;font-size:13.5px}
   .nerede{padding:48px 0 32px}
   .nerede h2,.bolum-bas h2{font-size:26px}
   .bolum-bas{margin-bottom:20px}
@@ -227,6 +237,7 @@ footer ul{list-style:none;display:grid;gap:4px}
   .adim .no{width:44px;height:44px;font-size:16px;grid-row:span 2;margin:0}
   .adim h3{font-size:17px;margin:0 0 4px;align-self:end}
   .adim p{font-size:14.5px}
+  .adim .tel{grid-column:2;justify-self:start;margin-top:4px}
   .ikili .koyu-bant{padding:40px 0}
   .neden:nth-child(n+5){display:none}
   .serit{min-height:0}
@@ -243,36 +254,33 @@ footer ul{list-style:none;display:grid;gap:4px}
 <body>
 
 <header>
-  <div class="kap">
-    <div class="marka">
-      <img src="logo.svg" alt="KEKO logosu">
-      <div><b>KEKO Ahmet</b><small>İnşaat Malzemeleri</small></div>
-    </div>
-    <nav aria-label="Ana menü">
-      <span class="aktif">Ana Sayfa</span>
-      <span>Ürünler</span>
-      <span>Hakkımızda</span>
-      <span>İletişim</span>
-    </nav>
-  </div>
+  <nav aria-label="Ana menü">
+    <span class="aktif">Ana Sayfa</span>
+    <span>Ürünler</span>
+    <span>Hakkımızda</span>
+    <span>İletişim</span>
+  </nav>
 </header>
 
 <main>
   <section class="giris">
     <div class="kap">
-      <h1>Yapınız için gereken her şey, <em>tek adreste.</em></h1>
-      <p>Çimentodan boyaya, tuğladan yalıtıma kadar kaliteli malzemeyi uygun fiyatla depomuzdan şantiyenize ulaştırıyoruz.</p>
-      <div class="dugmeler">
-        <span class="dugme ana">Ürünlere göz at</span>
-        <span class="dugme ikinci">Fiyat teklifi al</span>
+      <h1>Yapınız için <em>her&nbsp;şey.</em></h1>
+      <div class="vitrin">
+        <div class="cerceve">
+          <div class="ekran">
+            <img src="gorseller/forklift-gunbatimi.jpg" alt="Gün batımında tuğla paletleri ve forklift">
+            <div class="ust">
+              <div class="yol">KEKO Ahmet İnşaat Malzemeleri › <b>Depo</b></div>
+              <div class="baslik-satir">
+                <div class="buyuk"><strong>12</strong><span>ürün grubu stokta</span></div>
+                <span class="rozet">Aynı gün teslimat</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <img class="giris-gorsel" src="gorseller/giris-malzeme.webp" alt="Delikli tuğlalar, mala ve çimento torbası" width="1400" height="867">
-    <ul class="ozet">
-      <li><span><b>12</b> ürün grubu</span></li>
-      <li><span><b>Aynı gün</b> teslimat</span></li>
-      <li><span><b>Toptan</b> ve perakende</span></li>
-    </ul>
   </section>
 
   <div class="ayirac"><div class="kap"><hr></div></div>
@@ -315,7 +323,7 @@ footer ul{list-style:none;display:grid;gap:4px}
       </div>
       <div class="adimlar">
         <div class="adim"><span class="no">1</span><h3>Malzemenizi seçin</h3><p>Ürünlerimize göz atın. Ne kadar gerektiğinden emin değilseniz sorun değil, birlikte hesaplarız.</p></div>
-        <div class="adim"><span class="no">2</span><h3>Bizi arayın ya da uğrayın</h3><p>Siparişinizi telefonda ya da depomuzda verin, fiyatı hemen söyleyelim.</p></div>
+        <div class="adim"><span class="no">2</span><h3>Bizi arayın ya da uğrayın</h3><p>Siparişinizi telefonda ya da depomuzda verin, fiyatı hemen söyleyelim.</p><span class="tel">0 264 000 00 00</span></div>
         <div class="adim"><span class="no">3</span><h3>Şantiyenize gelsin</h3><p>Malzemeniz aynı gün kendi aracımızla yola çıkar, indirmesi de bizden.</p></div>
       </div>
     </div>
@@ -360,6 +368,10 @@ footer ul{list-style:none;display:grid;gap:4px}
         <div><b>KEKO Ahmet</b><small>İnşaat Malzemeleri</small></div>
       </div>
       <p class="telif">© 2026 KEKO Ahmet İnşaat Malzemeleri</p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <address>Hızırtepe Mah. Sanayi Cad. No: 12<br>Erenler, Sakarya<b>0 264 000 00 00</b></address>
     </div>
     <div>
       <h4>Çalışma saatleri</h4>
