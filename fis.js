@@ -13,7 +13,7 @@
   // Sepet düğmesi
   const dugme=document.createElement('button');
   dugme.type='button';dugme.className='sepet-dugme';dugme.setAttribute('aria-label','Sipariş fişini aç');
-  dugme.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="rozet-say" aria-hidden="true"></span>';
+  dugme.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11h4"/><path d="M9 14.5h6" stroke-width="2.2"/></svg><span class="rozet-say" aria-hidden="true"></span>';
   document.body.appendChild(dugme);
   const rozet=dugme.querySelector('.rozet-say');
 
