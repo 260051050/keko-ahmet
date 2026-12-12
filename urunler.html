@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ürünler · KEKO Ahmet İnşaat Malzemeleri</title>
+<style>
+:root{
+  --kum:#F4F0E6;
+  --zeytin:#5B6B2F;
+  --zeytin-koyu:#4A5826;
+  --zeytin-acik:#E6EAD6;
+  --metin:#2A2E1F;
+  --soluk:#6B6A5C;
+  --cizgi:#E2DCCB;
+  --beyaz:#FFFFFF;
+  --tugla:#A9482A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--kum);color:var(--metin);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+:root{--gen:1680px;--yan:clamp(20px,4vw,64px)}
+.kap{max-width:var(--gen);margin:0 auto;padding:0 var(--yan)}
+
+:root{--serif:Georgia,"Noto Serif","Droid Serif","Times New Roman",serif}
+h1,h2{font-family:var(--serif)}
+/* Üst menü: ortada yüzen yarı saydam kapsül */
+header{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+nav{pointer-events:auto;display:flex;gap:clamp(18px,2.4vw,34px);padding:13px clamp(20px,2.6vw,32px);border-radius:999px;
+  background:rgba(244,240,230,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(40,44,28,.10);font-size:15px;font-weight:600;cursor:default;user-select:none}
+nav span,nav a{color:rgba(42,46,31,.62);text-decoration:none}
+nav a{cursor:pointer;transition:color .2s}
+nav a:hover{color:var(--metin)}
+nav .aktif{color:var(--metin)}
+
+.marka{display:flex;align-items:center;gap:12px;margin-right:auto}
+.marka img{height:46px}
+.marka b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.2}
+.marka small{display:block;font-size:12.5px;opacity:.75}
+
+
+.ust-etiket{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--zeytin);margin-bottom:14px}
+
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Kiralık makine vitrini */
+.vitrin-kira{margin-bottom:0}
+.urun-alan{background:linear-gradient(180deg,#E9E4D4 0%,#E3E3CF 55%,#D5D9BA 100%);padding-top:clamp(48px,6vw,88px)}
+.karusel{position:relative;height:100vh;height:100svh;min-height:520px;max-height:1100px;overflow:hidden;background:#3a3a30;color:#fff}
+.slayt{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.slayt.aktif{opacity:1;visibility:visible;transition:opacity .9s ease}
+.slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%;transform:scale(1.04);transition:transform 7s linear}
+.slayt.aktif img{transform:none}
+.slayt::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,26,18,.7) 0%,rgba(24,26,18,.35) 30%,rgba(24,26,18,0) 55%),linear-gradient(0deg,rgba(24,26,18,.45) 0%,rgba(24,26,18,0) 30%)}
+.slayt-yazi{position:absolute;z-index:1;left:var(--yan);bottom:clamp(84px,11vh,120px);max-width:min(620px,50%)}
+.slayt .ust-etiket{color:#C9D3A8}
+.slayt h2{font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:1.04;letter-spacing:-.025em}
+.slayt p{color:rgba(255,255,255,.82);font-size:clamp(14px,1.1vw,16px);margin-top:10px}
+.slayt-alt{display:flex;align-items:center;gap:20px;margin-top:clamp(18px,2.4vw,30px);flex-wrap:wrap}
+.kira-fiyat{font-size:15px;color:rgba(255,255,255,.8);white-space:nowrap}
+.kira-fiyat b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.slayt .kart-alt{width:180px}
+.slayt .ekle,.slayt .adet{margin-top:0}
+.slayt .ekle{background:var(--kum);border-color:var(--kum);color:var(--zeytin-koyu)}
+.slayt .ekle:hover{background:#fff;border-color:#fff;color:var(--zeytin-koyu)}
+.slayt .adet{background:var(--kum);border-color:var(--kum);color:var(--zeytin-koyu)}
+.noktalar{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:clamp(26px,4vh,40px);display:flex;align-items:center;gap:4px}
+.noktalar button{height:24px;padding:0 4px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center}
+.noktalar i{display:block;position:relative;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.55);overflow:hidden;transition:width .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.noktalar button:hover i{background:rgba(255,255,255,.85)}
+.noktalar button[aria-selected="true"] i{width:36px;background:rgba(255,255,255,.35)}
+.noktalar i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.noktalar button[aria-selected="true"] i::after{animation:dolu var(--sure,6s) linear forwards}
+.karusel[data-yon="ileri"]{cursor:e-resize}
+.karusel[data-yon="geri"]{cursor:w-resize}
+.karusel.dur .noktalar button[aria-selected="true"] i::after{animation-play-state:paused}
+.noktalar button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
+@keyframes dolu{to{transform:scaleX(1)}}
+
+/* Izgara */
+.izgara{padding-top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,36px) clamp(16px,1.8vw,28px);padding-bottom:clamp(72px,9vw,120px)}
+.urun{display:flex;flex-direction:column;animation:gel .45s cubic-bezier(.2,.8,.2,1) both}
+.foto{aspect-ratio:1;border-radius:4px;overflow:hidden;background:#E4E7EA;box-shadow:0 1px 2px rgba(42,46,31,.06),0 10px 24px -14px rgba(42,46,31,.25);margin-bottom:16px}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.urun:hover .foto img{transform:scale(1.035)}
+.urun h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.5vw,22px);line-height:1.2;margin:4px 0 6px}
+.urun p{color:var(--soluk);font-size:14.5px;line-height:1.5;margin-bottom:14px}
+.urun .alt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(74,88,38,.2)}
+.birim{font-size:13.5px;color:var(--soluk)}
+.fiyat{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes gel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Arama şeridi */
+.ara{position:relative;background:var(--zeytin-koyu);color:var(--kum)}
+.ara::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(48px,7vw,120px);background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path fill='%234A5826' d='M0,72 C220,-6 520,-10 780,46 C1010,96 1240,122 1440,92 L1440,120 L0,120 Z'/></svg>") no-repeat center bottom/100% 100%}
+.ara .kap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:clamp(36px,5vw,56px);padding-bottom:clamp(36px,5vw,56px)}
+.ara h2{font-weight:400;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;line-height:1.15}
+.ara p{color:rgba(244,240,230,.75);margin-top:6px}
+.ara .tel{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+
+footer{background:#23261E;color:var(--kum);padding:44px 0 48px}
+.kunye{max-width:calc(var(--gen) - 2*var(--yan));margin:36px auto 0;padding:24px 0 0;width:calc(100% - 2*var(--yan));border-top:1px solid rgba(244,240,230,.14);display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:40px;row-gap:6px}
+.kunye .etiket,.kunye .ders{font-size:13px;line-height:16px;align-self:start}
+.kunye .etiket{letter-spacing:.08em;text-transform:uppercase;color:rgba(244,240,230,.55)}
+.kunye .ders{text-align:right;color:rgba(244,240,230,.75)}
+.kunye .ders b{color:var(--kum);font-weight:600}
+.kunye .yapan,.kunye .uyari{align-self:last baseline}
+.yapan strong{font-size:22px;font-weight:700;color:#E8946C;letter-spacing:-.2px}
+.yapan .no{margin-left:10px;font-size:14px;color:rgba(244,240,230,.7);font-variant-numeric:tabular-nums}
+.kunye .uyari{text-align:right;font-size:12.5px;color:rgba(244,240,230,.45)}
+@media (max-width:700px){.kunye{grid-template-columns:1fr}.kunye .ders,.kunye .uyari{text-align:left}.kunye .ders{grid-row:3}.kunye .uyari{grid-row:4}}
+footer .kap{display:grid;grid-template-columns:1.3fr 1.2fr 1fr 1fr;gap:32px;font-size:14.5px}
+footer .marka img{height:40px}
+footer h4{font-size:14px;margin-bottom:10px}
+footer h4{color:var(--beyaz)}
+footer p,footer li{color:rgba(244,240,230,.75)}
+footer ul{list-style:none;display:grid;gap:4px}
+footer address{font-style:normal;color:rgba(244,240,230,.75);line-height:1.55}
+footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600;letter-spacing:.02em}
+.telif{font-size:13px;margin-top:16px}
+@media (max-width:1100px){.izgara{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){footer .kap{grid-template-columns:1fr 1fr;gap:28px 24px}}
+@media (max-width:760px){.izgara{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){
+  nav{gap:16px;padding:11px 18px;font-size:13.5px}
+  .foto{margin-bottom:10px}
+  .urun h3{font-size:17px}
+  .urun p{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .urun .alt{flex-direction:column;align-items:start;gap:2px;padding-top:10px;margin-top:auto}
+  .urun p{margin-bottom:10px}
+  .birim{font-size:12.5px}
+  .fiyat{font-size:16px}
+  footer{padding:36px 0 32px}
+  footer .kap{grid-template-columns:1fr 1fr;gap:24px 20px}
+  .kunye{margin-top:24px;padding-top:18px}
+}
+@media (max-width:760px){.karusel{height:86svh;min-height:480px}.slayt img{object-position:72% 50%}.slayt::after{background:linear-gradient(0deg,rgba(24,26,18,.88) 0%,rgba(24,26,18,.6) 42%,rgba(24,26,18,0) 70%)}.slayt-yazi{max-width:none;right:var(--yan);bottom:76px}.slayt .kart-alt{width:150px}}
+@media (prefers-reduced-motion:reduce){.urun{animation:none}.foto img{transition:none}.slayt,.slayt img{transition:none}.noktalar button[aria-selected="true"] i::after{animation:none;transform:scaleX(1)}}
+</style>
+<link rel="stylesheet" href="fis.css">
+</head>
+<body>
+
+<header>
+  <nav aria-label="Ana menü">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="urunler.html" class="aktif" aria-current="page">Ürünler</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="gizli">Ürünler</h1>
+  <section class="vitrin-kira" aria-label="Kiralık makineler" aria-roledescription="karusel">
+    <div class="karusel" id="karusel">
+        <div class="slayt aktif" data-id="kira-betoniyer" data-ad="Betoniyer (kiralık)" data-birim="gün" data-fiyat="750" data-kiralik="1" aria-roledescription="slayt" aria-label="1 / 4: Betoniyer">
+          <img src="gorseller/makine-betoniyer.webp" alt="Betoniyer" width="2000" height="1125">
+          <div class="slayt-yazi">
+            <span class="ust-etiket">Kiralık makine</span>
+            <h2>Betoniyer</h2>
+            <div class="slayt-alt"><span class="kira-fiyat"><b>750 ₺</b> / gün</span><div class="kart-alt"></div></div>
+          </div>
+        </div>
+        <div class="slayt" data-id="kira-kompaktor" data-ad="Kompaktör (kiralık)" data-birim="gün" data-fiyat="1100" data-kiralik="1" aria-roledescription="slayt" aria-label="2 / 4: Kompaktör" aria-hidden="true">
+          <img src="gorseller/makine-kompaktor.webp" alt="Kompaktör" width="2000" height="1125" loading="lazy">
+          <div class="slayt-yazi">
+            <span class="ust-etiket">Kiralık makine</span>
+            <h2>Kompaktör</h2>
+            <div class="slayt-alt"><span class="kira-fiyat"><b>1.100 ₺</b> / gün</span><div class="kart-alt"></div></div>
+          </div>
+        </div>
+        <div class="slayt" data-id="kira-kirici" data-ad="Kırıcı-Delici (kiralık)" data-birim="gün" data-fiyat="650" data-kiralik="1" aria-roledescription="slayt" aria-label="3 / 4: Kırıcı-Delici" aria-hidden="true">
+          <img src="gorseller/makine-kirici.webp" alt="Kırıcı-Delici" width="2000" height="1125" loading="lazy">
+          <div class="slayt-yazi">
+            <span class="ust-etiket">Kiralık makine</span>
+            <h2>Kırıcı-Delici</h2>
+            <div class="slayt-alt"><span class="kira-fiyat"><b>650 ₺</b> / gün</span><div class="kart-alt"></div></div>
+          </div>
+        </div>
+        <div class="slayt" data-id="kira-jenerator" data-ad="Şantiye Tipi Jeneratör (kiralık)" data-birim="gün" data-fiyat="1900" data-kiralik="1" aria-roledescription="slayt" aria-label="4 / 4: Şantiye Tipi Jeneratör" aria-hidden="true">
+          <img src="gorseller/makine-jenerator.webp" alt="Şantiye Tipi Jeneratör" width="2000" height="1125" loading="lazy">
+          <div class="slayt-yazi">
+            <span class="ust-etiket">Kiralık makine</span>
+            <h2>Şantiye Tipi Jeneratör</h2>
+            <div class="slayt-alt"><span class="kira-fiyat"><b>1.900 ₺</b> / gün</span><div class="kart-alt"></div></div>
+          </div>
+        </div>
+      <div class="noktalar" role="tablist" aria-label="Makine seç"><button type="button" role="tab" aria-selected="true" aria-label="Betoniyer"><i></i></button><button type="button" role="tab" aria-selected="false" aria-label="Kompaktör"><i></i></button><button type="button" role="tab" aria-selected="false" aria-label="Kırıcı-Delici"><i></i></button><button type="button" role="tab" aria-selected="false" aria-label="Şantiye Tipi Jeneratör"><i></i></button></div>
+    </div>
+  </section>
+
+  <section class="urun-alan" aria-label="Ürün listesi">
+    <div class="kap">
+    <div class="izgara" id="izgara">
+      <article class="urun" data-id="cimento" data-ad="Portland Çimento" data-birim="50 kg torba" data-fiyat="285">
+        <div class="foto"><img src="urunler/cimento.jpg" alt="Portland Çimento" width="800" height="800" loading="lazy"></div>
+        <h3>Portland Çimento</h3>
+        <p>CEM I 42,5 R. Beton, şap ve temel işlerinin ana malzemesi.</p>
+        <div class="alt"><span class="birim">50 kg torba</span><span class="fiyat">285 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="demir" data-ad="Nervürlü İnşaat Demiri" data-birim="ton" data-fiyat="24500">
+        <div class="foto"><img src="urunler/demir.jpg" alt="Nervürlü İnşaat Demiri" width="800" height="800" loading="lazy"></div>
+        <h3>Nervürlü İnşaat Demiri</h3>
+        <p>Ø12 B420C. Kolon, kiriş ve döşeme donatısı için. Tonla satılır.</p>
+        <div class="alt"><span class="birim">ton fiyatı</span><span class="fiyat">24.500 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="tugla" data-ad="Kırmızı Delikli Tuğla" data-birim="adet" data-fiyat="9.75">
+        <div class="foto"><img src="urunler/tugla.jpg" alt="Kırmızı Delikli Tuğla" width="800" height="800" loading="lazy"></div>
+        <h3>Kırmızı Delikli Tuğla</h3>
+        <p>13,5&#x27;luk yatay delikli tuğla. Hafif, iyi yalıtır.</p>
+        <div class="alt"><span class="birim">adet</span><span class="fiyat">9,75 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="bims" data-ad="Bims Blok" data-birim="adet" data-fiyat="24">
+        <div class="foto"><img src="urunler/bims.jpg" alt="Bims Blok" width="800" height="800" loading="lazy"></div>
+        <h3>Bims Blok</h3>
+        <p>Hafif ve dayanıklı. Bahçe ve bölme duvarlarında hızlı örülür.</p>
+        <div class="alt"><span class="birim">adet</span><span class="fiyat">24 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="orgu-harci" data-ad="Hazır Örgü Harcı" data-birim="25 kg torba" data-fiyat="165">
+        <div class="foto"><img src="urunler/orgu-harci.jpg" alt="Hazır Örgü Harcı" width="800" height="800" loading="lazy"></div>
+        <h3>Hazır Örgü Harcı</h3>
+        <p>Suyunu ekleyip karıştırın. Tuğla ve blok örgüsü için.</p>
+        <div class="alt"><span class="birim">25 kg torba</span><span class="fiyat">165 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="siva" data-ad="Sıva Harcı" data-birim="40 kg torba" data-fiyat="210">
+        <div class="foto"><img src="urunler/siva.jpg" alt="Sıva Harcı" width="800" height="800" loading="lazy"></div>
+        <h3>Sıva Harcı</h3>
+        <p>Kaba sıva 40 kg, ince sıva 25 kg. İç ve dış duvarlar için.</p>
+        <div class="alt"><span class="birim">40 kg torba</span><span class="fiyat">210 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="levha" data-ad="Isı Yalıtım Levhası" data-birim="paket · 5 m²" data-fiyat="980">
+        <div class="foto"><img src="urunler/levha.jpg" alt="Isı Yalıtım Levhası" width="800" height="800" loading="lazy"></div>
+        <h3>Isı Yalıtım Levhası</h3>
+        <p>Dış cephe mantolaması için EPS levha.</p>
+        <div class="alt"><span class="birim">paket · 5 m²</span><span class="fiyat">980 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="mantolama" data-ad="Mantolama Yapıştırıcısı ve Sıvası" data-birim="25 kg torba" data-fiyat="260">
+        <div class="foto"><img src="urunler/mantolama.jpg" alt="Mantolama Yapıştırıcısı ve Sıvası" width="800" height="800" loading="lazy"></div>
+        <h3>Mantolama Yapıştırıcısı ve Sıvası</h3>
+        <p>Levhayı yapıştırır, file ile birlikte üstünü kaplar.</p>
+        <div class="alt"><span class="birim">25 kg torba</span><span class="fiyat">260 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="aksesuar" data-ad="Mantolama Aksesuarları" data-birim="file rulosu · 50 m²" data-fiyat="1150">
+        <div class="foto"><img src="urunler/aksesuar.jpg" alt="Mantolama Aksesuarları" width="800" height="800" loading="lazy"></div>
+        <h3>Mantolama Aksesuarları</h3>
+        <p>Donatı filesi, dübel ve köşe profili.</p>
+        <div class="alt"><span class="birim">file rulosu · 50 m²</span><span class="fiyat">1.150 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="alci" data-ad="Alçı" data-birim="35 kg torba" data-fiyat="240">
+        <div class="foto"><img src="urunler/alci.jpg" alt="Alçı" width="800" height="800" loading="lazy"></div>
+        <h3>Alçı</h3>
+        <p>Alçı sıva 35 kg, saten alçı 25 kg. Pürüzsüz iç yüzey için.</p>
+        <div class="alt"><span class="birim">35 kg torba</span><span class="fiyat">240 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="ic-boya" data-ad="İç Cephe Boyası" data-birim="15 lt kova" data-fiyat="1890">
+        <div class="foto"><img src="urunler/ic-boya.jpg" alt="İç Cephe Boyası" width="800" height="800" loading="lazy"></div>
+        <h3>İç Cephe Boyası</h3>
+        <p>Silinebilir, mat. Oda duvarları ve tavanlar için.</p>
+        <div class="alt"><span class="birim">15 lt kova</span><span class="fiyat">1.890 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+      <article class="urun" data-id="dis-boya" data-ad="Dış Cephe Boyası" data-birim="15 lt kova" data-fiyat="2450">
+        <div class="foto"><img src="urunler/dis-boya.jpg" alt="Dış Cephe Boyası" width="800" height="800" loading="lazy"></div>
+        <h3>Dış Cephe Boyası</h3>
+        <p>Yağmura ve güneşe dayanıklı, nefes alan cephe boyası.</p>
+        <div class="alt"><span class="birim">15 lt kova</span><span class="fiyat">2.450 ₺</span></div>
+        <div class="kart-alt"></div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <section class="ara">
+    <div class="kap">
+      <div>
+        <h2>Aradığınızı bulamadınız mı?</h2>
+        <p>Listede olmayan malzemeleri de sipariş üzerine getiriyoruz.</p>
+      </div>
+      <a class="tel kopya" data-kopyala="0 264 000 00 00" href="tel:+902640000000">0 264 000 00 00</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="kap">
+    <div>
+      <div class="marka">
+        <img src="logo.svg" alt="">
+        <div><b>KEKO Ahmet</b><small>İnşaat Malzemeleri</small></div>
+      </div>
+      <p class="telif">© 2026 KEKO Ahmet İnşaat Malzemeleri</p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <address><a class="adr-link" href="https://www.openstreetmap.org/?mlat=40.751&amp;mlon=30.399#map=16/40.751/30.399" target="_blank" rel="noopener">Hızırtepe Mah. Sanayi Cad. No: 12<br>Erenler, Sakarya</a><b><a href="tel:+902640000000">0 264 000 00 00</a></b></address>
+    </div>
+    <div>
+      <h4>Çalışma saatleri</h4>
+      <ul><li>Pazartesi – Cumartesi: 08:00 – 19:00</li><li>Pazar: Kapalı</li></ul>
+    </div>
+    <div>
+      <h4>Ürün grupları</h4>
+      <ul><li>Kaba yapı</li><li>Duvar ve sıva</li><li>Yalıtım</li><li>İnce iş ve boya</li></ul>
+    </div>
+  </div>
+  <div class="kunye">
+    <span class="etiket">Hazırlayan</span>
+    <span class="ders"><b>BTW1102 Kullanıcı Deneyimi Tasarımı</b> · Final projesi · Prof. Dr. Vehbi Türel</span>
+    <span class="yapan"><strong>Tolgahan Kabataş</strong><span class="no">260051050</span></span>
+    <span class="uyari">KEKO Ahmet İnşaat Malzemeleri hayali bir şirkettir, fiyatlar örnektir.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const k=document.getElementById('karusel');if(!k)return;
+  const sl=[...k.querySelectorAll('.slayt')],nb=[...k.querySelectorAll('.noktalar button')];
+  const SURE=6000,azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,zaman=null,kalan=SURE,basla=0;
+  function goster(n){
+    i=(n+sl.length)%sl.length;
+    sl.forEach((s,j)=>{s.classList.toggle('aktif',j===i);s.toggleAttribute('aria-hidden',j!==i);s.querySelectorAll('button').forEach(b=>b.tabIndex=j===i?0:-1)});
+    nb.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);const c=b.firstElementChild;c.style.animation='none';void c.offsetWidth;c.style.animation=''});
+    kalan=SURE;kur();
+  }
+  function kur(){clearTimeout(zaman);if(azHareket||k.classList.contains('dur'))return;basla=Date.now();zaman=setTimeout(()=>goster(i+1),kalan)}
+  function dur(){if(k.classList.contains('dur'))return;k.classList.add('dur');clearTimeout(zaman);kalan=Math.max(400,kalan-(Date.now()-basla))}
+  function devam(){if(!k.classList.contains('dur'))return;k.classList.remove('dur');kur()}
+  k.style.setProperty('--sure',SURE+'ms');
+  nb.forEach((b,j)=>b.addEventListener('click',()=>goster(j)));
+  k.addEventListener('focusin',()=>{if(k.matches(':focus-within:has(:focus-visible)'))dur()});k.addEventListener('focusout',e=>{if(!k.contains(e.relatedTarget))devam()});
+  const kontrol=e=>e.target.closest('button,a,.slayt-alt');
+  k.addEventListener('click',e=>{if(kontrol(e))return;const b=k.getBoundingClientRect();goster(i+(e.clientX-b.left>b.width/2?1:-1))});
+  k.addEventListener('mousemove',e=>{const b=k.getBoundingClientRect();k.dataset.yon=kontrol(e)?'':(e.clientX-b.left>b.width/2?'ileri':'geri')});
+  k.addEventListener('mouseleave',()=>{k.dataset.yon=''});
+  document.addEventListener('visibilitychange',()=>document.hidden?dur():devam());
+  let x0=null;k.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  k.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)goster(i+(d<0?1:-1));x0=null});
+  goster(0);
+})();
+</script>
+<script src="fis.js"></script>
+</body>
+</html>

@@ -27,8 +27,10 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-co
 nav{pointer-events:auto;display:flex;gap:clamp(18px,2.4vw,34px);padding:13px clamp(20px,2.6vw,32px);border-radius:999px;
   background:rgba(244,240,230,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
   border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(40,44,28,.10);font-size:15px;font-weight:600;cursor:default;user-select:none}
-nav span{color:rgba(42,46,31,.62)}
-nav span.aktif{color:var(--metin)}
+nav span,nav a{color:rgba(42,46,31,.62);text-decoration:none}
+nav a{cursor:pointer;transition:color .2s}
+nav a:hover{color:var(--metin)}
+nav .aktif{color:var(--metin)}
 
 .marka{display:flex;align-items:center;gap:12px;margin-right:auto}
 .marka img{height:46px}
@@ -62,21 +64,22 @@ h1,h2{font-family:var(--serif);font-weight:700}
 /* Bölüm başlığı */
 .bolum{padding:72px 0}
 .siparis{background:linear-gradient(180deg,#ECE6D7 0%,#E6E3CF 45%,#D5D9BA 100%);padding:8px 0 96px;margin-top:-1px;position:relative}
-.siparis .adim .no{background:#EAE5D4}
 .bolum-bas{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:32px}
 .bolum-bas h2{font-size:32px;letter-spacing:-.4px;line-height:1.2}
 .bolum-bas p{color:var(--soluk);margin-top:6px}
 
 /* Nasıl sipariş verilir */
-.adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative;margin-top:8px}
-.adimlar::before{content:"";position:absolute;top:27px;left:28px;right:calc(33.333% - 28px);height:2px;
-  background:repeating-linear-gradient(90deg,var(--cizgi) 0 10px,transparent 10px 18px)}
-.adim{position:relative}
-.adim .no{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--kum);
-  border:2px solid var(--metin);font-size:20px;font-weight:700;margin-bottom:22px}
-.adim:last-child .no{background:var(--tugla);border-color:var(--tugla);color:var(--beyaz)}
-.adim h3{font-size:20px;margin-bottom:8px}
-.adim p{color:var(--soluk);font-size:15.5px;max-width:300px}
+.siparis .bolum-bas{display:block;margin-bottom:clamp(36px,5vw,64px)}
+.ust-etiket{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--zeytin);margin-bottom:14px}
+.siparis .bolum-bas h2{font-size:clamp(36px,4.4vw,64px);font-weight:400;letter-spacing:-.03em;line-height:1.05}
+.siparis .bolum-bas p{font-size:clamp(15px,1.2vw,17px);margin-top:14px}
+.adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+.adim{border-top:1px solid rgba(74,88,38,.28);padding-top:clamp(22px,2.4vw,32px)}
+.adim .ust{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(18px,2vw,26px)}
+.adim svg{width:28px;height:28px;color:var(--zeytin-koyu)}
+.adim .no{font-size:13px;font-weight:600;color:var(--soluk);letter-spacing:.06em}
+.adim h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.7vw,25px);letter-spacing:-.01em;margin-bottom:10px}
+.adim p{color:var(--soluk);font-size:15.5px;max-width:38ch}
 
 /* Neden biz */
 .nedenler{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -201,13 +204,13 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   .serit{min-height:400px}
 }
 @media (max-width:900px){
-  .nerede .izgara,.serit,footer .kap{grid-template-columns:1fr}
+  .nerede .izgara,.serit{grid-template-columns:1fr}
+  footer .kap{grid-template-columns:1fr 1fr;gap:28px 24px}
   .serit{background:linear-gradient(rgba(62,74,30,.88),rgba(62,74,30,.93)),url(gorseller/drone-santiye.jpg) center/cover;min-height:440px}
   .serit .yazi{padding:64px var(--yan)}
   .serit .resim{display:none}
   .nedenler{grid-template-columns:1fr 1fr}
   .adimlar{grid-template-columns:1fr;gap:28px}
-  .adimlar::before{display:none}
 }
 @media (max-width:560px){
   .nedenler{gap:10px}
@@ -232,12 +235,9 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   .nerede h2,.bolum-bas h2{font-size:26px}
   .bolum-bas{margin-bottom:20px}
   .siparis{padding:8px 0 48px}
-  .adimlar{gap:18px}
-  .adim{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
-  .adim .no{width:44px;height:44px;font-size:16px;grid-row:span 2;margin:0}
-  .adim h3{font-size:17px;margin:0 0 4px;align-self:end}
+  .adimlar{gap:22px}
+  .adim .ust{margin-bottom:14px}
   .adim p{font-size:14.5px}
-  .adim .tel{grid-column:2;justify-self:start;margin-top:4px}
   .ikili .koyu-bant{padding:40px 0}
   .neden:nth-child(n+5){display:none}
   .serit{min-height:0}
@@ -245,20 +245,20 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   .serit p{margin:10px 0 20px}
   footer{padding:36px 0 32px}
   footer .kap{grid-template-columns:1fr 1fr;gap:24px 20px}
-  footer .kap>div:first-child{grid-column:1/-1}
   .kunye{margin-top:24px;padding-top:18px}
   .yapan strong{font-size:20px}
 }
 </style>
+<link rel="stylesheet" href="fis.css">
 </head>
 <body>
 
 <header>
   <nav aria-label="Ana menü">
-    <span class="aktif">Ana Sayfa</span>
-    <span>Ürünler</span>
-    <span>Hakkımızda</span>
-    <span>İletişim</span>
+    <a href="index.html" class="aktif" aria-current="page">Ana Sayfa</a>
+    <a href="urunler.html">Ürünler</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
   </nav>
 </header>
 
@@ -317,14 +317,15 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
     <div class="kap">
       <div class="bolum-bas">
         <div>
+          <span class="ust-etiket">Sipariş</span>
           <h2>Nasıl sipariş verilir?</h2>
           <p>Üç adımda malzemeniz şantiyede.</p>
         </div>
       </div>
       <div class="adimlar">
-        <div class="adim"><span class="no">1</span><h3>Malzemenizi seçin</h3><p>Ürünlerimize göz atın. Ne kadar gerektiğinden emin değilseniz sorun değil, birlikte hesaplarız.</p></div>
-        <div class="adim"><span class="no">2</span><h3>Bizi arayın ya da uğrayın</h3><p>Siparişinizi telefonda ya da depomuzda verin, fiyatı hemen söyleyelim.</p><span class="tel">0 264 000 00 00</span></div>
-        <div class="adim"><span class="no">3</span><h3>Şantiyenize gelsin</h3><p>Malzemeniz aynı gün kendi aracımızla yola çıkar, indirmesi de bizden.</p></div>
+        <div class="adim"><div class="ust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg><span class="no">01</span></div><h3>Malzemenizi seçin</h3><p>Ürünlerimize göz atın. Ne kadar gerektiğinden emin değilseniz sorun değil, birlikte hesaplarız.</p></div>
+        <div class="adim"><div class="ust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="no">02</span></div><h3>Bizi arayın ya da uğrayın</h3><p>Siparişinizi telefonda ya da depomuzda verin, fiyatı hemen söyleyelim.</p><a class="tel kopya" data-kopyala="0 264 000 00 00" href="tel:+902640000000">0 264 000 00 00</a></div>
+        <div class="adim"><div class="ust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="no">03</span></div><h3>Şantiyenize gelsin</h3><p>Malzemeniz aynı gün kendi aracımızla yola çıkar, indirmesi de bizden.</p></div>
       </div>
     </div>
   </section>
@@ -371,7 +372,7 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
     </div>
     <div>
       <h4>İletişim</h4>
-      <address>Hızırtepe Mah. Sanayi Cad. No: 12<br>Erenler, Sakarya<b>0 264 000 00 00</b></address>
+      <address><a class="adr-link" href="https://www.openstreetmap.org/?mlat=40.751&amp;mlon=30.399#map=16/40.751/30.399" target="_blank" rel="noopener">Hızırtepe Mah. Sanayi Cad. No: 12<br>Erenler, Sakarya</a><b><a href="tel:+902640000000">0 264 000 00 00</a></b></address>
     </div>
     <div>
       <h4>Çalışma saatleri</h4>
@@ -490,5 +491,6 @@ footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600
   sahne.addEventListener("keydown",e=>{if(e.target===sahne&&(e.key==="Enter"||e.key===" ")){e.preventDefault();durum==="kapali"?ac():durum==="acik"?kapa():0;}});
 })();
 </script>
+<script src="fis.js"></script>
 </body>
 </html>

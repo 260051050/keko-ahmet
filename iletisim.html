@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim · KEKO Ahmet İnşaat Malzemeleri</title>
+<style>
+:root{
+  --kum:#F4F0E6;
+  --zeytin:#5B6B2F;
+  --zeytin-koyu:#4A5826;
+  --zeytin-acik:#E6EAD6;
+  --metin:#2A2E1F;
+  --soluk:#6B6A5C;
+  --cizgi:#E2DCCB;
+  --beyaz:#FFFFFF;
+  --tugla:#A9482A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--kum);color:var(--metin);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+:root{--gen:1680px;--yan:clamp(20px,4vw,64px)}
+.kap{max-width:var(--gen);margin:0 auto;padding:0 var(--yan)}
+
+:root{--serif:Georgia,"Noto Serif","Droid Serif","Times New Roman",serif}
+h1,h2{font-family:var(--serif)}
+/* Üst menü: ortada yüzen yarı saydam kapsül */
+header{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+nav{pointer-events:auto;display:flex;gap:clamp(18px,2.4vw,34px);padding:13px clamp(20px,2.6vw,32px);border-radius:999px;
+  background:rgba(244,240,230,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(40,44,28,.10);font-size:15px;font-weight:600;cursor:default;user-select:none}
+nav span,nav a{color:rgba(42,46,31,.62);text-decoration:none}
+nav a{cursor:pointer;transition:color .2s}
+nav a:hover{color:var(--metin)}
+nav .aktif{color:var(--metin)}
+
+.marka{display:flex;align-items:center;gap:12px;margin-right:auto}
+.marka img{height:46px}
+.marka b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.2}
+.marka small{display:block;font-size:12.5px;opacity:.75}
+
+
+.ust-etiket{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--zeytin);margin-bottom:14px}
+
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Üst bölüm: solda başlık, sağda koyu zeytin iletişim kartı */
+.ust{background:var(--kum);padding:clamp(130px,17vh,180px) 0 clamp(56px,7vw,104px)}
+.ust .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:end}
+.ust h1{font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:1.02;letter-spacing:-.03em;max-width:12ch}
+.ust h1 em{font-style:italic;color:var(--zeytin-koyu)}
+.ust .alt-yazi{margin-top:clamp(16px,2vw,24px);color:var(--soluk);font-size:clamp(15px,1.2vw,18px);max-width:38ch}
+.kart{background:var(--zeytin-koyu);color:var(--kum);border-radius:4px;padding:clamp(28px,3vw,44px);box-shadow:0 30px 60px -34px rgba(42,46,31,.6)}
+.kart h2{font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;color:#C9D3A8;margin-bottom:10px}
+.kart .tel-buyuk{display:block;font-family:var(--serif);font-size:clamp(36px,4vw,64px);line-height:1;letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap;transition:color .2s}
+.kart .tel-buyuk:hover{color:#D9E0BE}
+.kart p{margin-top:10px;color:rgba(244,240,230,.72);font-size:14.5px}
+.kart-alt2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(24px,2.6vw,36px);padding-top:clamp(20px,2.2vw,28px);border-top:1px solid rgba(244,240,230,.2)}
+.ara-dugme{display:none}
+.kart-alt2 .deger{display:block;font-family:var(--serif);font-size:clamp(18px,1.5vw,22px);line-height:1.3;color:#fff;font-style:normal}
+
+/* Form + harita */
+.alan{background:linear-gradient(180deg,#E9E4D4 0%,#E3E3CF 55%,#D5D9BA 100%);padding:clamp(56px,7vw,104px) 0 clamp(72px,9vw,128px)}
+.ikili{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,4vw,72px);align-items:stretch}
+.yaz h2{font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.05;letter-spacing:-.025em}
+.yaz>p{color:var(--soluk);margin-top:12px;max-width:44ch}
+.form{display:grid;gap:16px;margin-top:clamp(24px,3vw,36px)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.alanf label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.alanf label small{font-weight:400;color:var(--soluk)}
+.alanf input,.alanf select,.alanf textarea{width:100%;font:inherit;font-size:15.5px;color:var(--metin);background:rgba(255,255,255,.72);border:1px solid rgba(74,88,38,.25);border-radius:4px;padding:12px 14px;transition:border-color .2s,background .2s}
+.alanf textarea{min-height:140px;resize:vertical}
+.alanf input:focus,.alanf select:focus,.alanf textarea:focus{outline:none;border-color:var(--zeytin-koyu);background:#fff}
+.alanf.hata input,.alanf.hata textarea{border-color:var(--tugla)}
+.alanf .uyari-yazi{display:none;color:var(--tugla);font-size:13px;margin-top:5px}
+.alanf.hata .uyari-yazi{display:block}
+.mesaj-gonder{justify-self:start;font:inherit;font-weight:600;font-size:15.5px;color:var(--kum);background:var(--zeytin-koyu);border:0;border-radius:4px;padding:14px 26px;cursor:pointer;transition:background .2s}
+.mesaj-gonder:hover{background:#3C481E}
+.not-yazi{font-size:13px;color:var(--soluk)}
+.mesaj-tamam{display:none;margin-top:clamp(24px,3vw,36px);border-top:1px solid rgba(74,88,38,.28);padding-top:24px}
+.mesaj-tamam h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,34px);margin-bottom:10px}
+.mesaj-tamam p{color:var(--soluk);max-width:46ch}
+.mesaj-tamam .basvuru{margin-top:14px;font-size:14px;color:var(--metin)}
+.mesaj-tamam button{margin-top:18px;font:inherit;font-weight:600;color:var(--zeytin-koyu);background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;cursor:pointer}
+.yaz.gitti .form{display:none}.yaz.gitti .mesaj-tamam{display:block}
+.harita{display:flex;flex-direction:column}
+.harita iframe{flex:1;width:100%;min-height:420px;border:0;border-radius:4px;filter:grayscale(.45) sepia(.12);box-shadow:0 2px 6px rgba(42,46,31,.08),0 30px 60px -30px rgba(42,46,31,.45)}
+.harita .alt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--soluk)}
+.harita .alt a{color:var(--zeytin-koyu);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+
+footer{background:#23261E;color:var(--kum);padding:44px 0 48px}
+.kunye{max-width:calc(var(--gen) - 2*var(--yan));margin:36px auto 0;padding:24px 0 0;width:calc(100% - 2*var(--yan));border-top:1px solid rgba(244,240,230,.14);display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:40px;row-gap:6px}
+.kunye .etiket,.kunye .ders{font-size:13px;line-height:16px;align-self:start}
+.kunye .etiket{letter-spacing:.08em;text-transform:uppercase;color:rgba(244,240,230,.55)}
+.kunye .ders{text-align:right;color:rgba(244,240,230,.75)}
+.kunye .ders b{color:var(--kum);font-weight:600}
+.kunye .yapan,.kunye .uyari{align-self:last baseline}
+.yapan strong{font-size:22px;font-weight:700;color:#E8946C;letter-spacing:-.2px}
+.yapan .no{margin-left:10px;font-size:14px;color:rgba(244,240,230,.7);font-variant-numeric:tabular-nums}
+.kunye .uyari{text-align:right;font-size:12.5px;color:rgba(244,240,230,.45)}
+@media (max-width:700px){.kunye{grid-template-columns:1fr}.kunye .ders,.kunye .uyari{text-align:left}.kunye .ders{grid-row:3}.kunye .uyari{grid-row:4}}
+footer .kap{display:grid;grid-template-columns:1.3fr 1.2fr 1fr 1fr;gap:32px;font-size:14.5px}
+footer .marka img{height:40px}
+footer h4{font-size:14px;margin-bottom:10px}
+footer h4{color:var(--beyaz)}
+footer p,footer li{color:rgba(244,240,230,.75)}
+footer ul{list-style:none;display:grid;gap:4px}
+footer address{font-style:normal;color:rgba(244,240,230,.75);line-height:1.55}
+footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600;letter-spacing:.02em}
+.telif{font-size:13px;margin-top:16px}
+@media (max-width:900px){footer .kap{grid-template-columns:1fr 1fr;gap:28px 24px}.ust .kap{grid-template-columns:1fr}.ikili{grid-template-columns:1fr}.harita iframe{min-height:340px}}
+@media (max-width:600px){
+  nav{gap:16px;padding:11px 18px;font-size:13.5px}
+  .iki{grid-template-columns:1fr}
+  .ust{padding:104px 0 40px}
+  .ust .kap{gap:24px}
+  .ust h1{font-size:42px}
+  .ust .alt-yazi{font-size:15px;margin-top:12px}
+  .kart{padding:22px 20px}
+  .kart h2{font-size:12px;margin-bottom:6px}
+  .kart .tel-buyuk{font-size:31px}
+  .kart-not{display:none}
+  .kart .ara-dugme{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;height:48px;border-radius:4px;background:var(--kum);color:var(--zeytin-koyu);font-weight:600;font-size:15.5px;text-decoration:none}
+  .kart-alt2{grid-template-columns:1.25fr 1fr;gap:16px;margin-top:18px;padding-top:16px}
+  .kart-alt2 .deger{font-family:inherit;font-size:14px;line-height:1.45}
+  .kart .pazar{margin-top:2px;font-size:13px}
+  .mesaj-gonder{justify-self:stretch}
+  footer{padding:36px 0 32px}
+  footer .kap{grid-template-columns:1fr 1fr;gap:24px 20px}
+  .kunye{margin-top:24px;padding-top:18px}
+}
+</style>
+<link rel="stylesheet" href="fis.css">
+</head>
+<body>
+
+<header>
+  <nav aria-label="Ana menü">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="urunler.html">Ürünler</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html" class="aktif" aria-current="page">İletişim</a>
+  </nav>
+</header>
+
+<main>
+  <section class="ust">
+    <div class="kap">
+      <div>
+        <span class="ust-etiket">İletişim</span>
+        <h1>Bir telefon <em>uzağınızdayız.</em></h1>
+        <p class="alt-yazi">Sipariş, fiyat teklifi ya da makine kiralama: arayın, depomuza uğrayın ya da aşağıdaki formu doldurun.</p>
+      </div>
+      <div class="kart">
+        <h2>Telefon</h2>
+        <a class="tel-buyuk kopya" data-kopyala="0 264 000 00 00" href="tel:+902640000000">0 264 000 00 00</a>
+        <p class="kart-not">Mesai saatleri içinde telefonu hemen açarız.</p>
+        <a class="ara-dugme kopya" data-kopyala="0 264 000 00 00" href="tel:+902640000000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Hemen ara</a>
+        <div class="kart-alt2">
+          <div><h2>Depo</h2><address class="deger"><a class="kopya" data-kopyala="Hızırtepe Mah. Sanayi Cad. No: 12, Erenler, Sakarya" href="https://www.openstreetmap.org/?mlat=40.751&amp;mlon=30.399#map=16/40.751/30.399" target="_blank" rel="noopener">Hızırtepe Mah. Sanayi Cad. No: 12, Erenler, Sakarya</a></address></div>
+          <div><h2>Çalışma saatleri</h2><span class="deger">Pzt – Cmt<br>08:00 – 19:00</span><p class="pazar">Pazar kapalı</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alan">
+    <div class="kap ikili">
+      <div class="yaz" id="yaz">
+        <span class="ust-etiket">Bize yazın</span>
+        <h2>Size dönelim.</h2>
+        <p>Formu doldurun, ekibimiz mesai saatleri içinde sizi arasın.</p>
+        <form class="form" id="form" novalidate>
+          <div class="iki">
+            <div class="alanf"><label for="fAd">Ad soyad</label><input id="fAd" name="ad" autocomplete="name"><span class="uyari-yazi">Adınızı ve soyadınızı yazın.</span></div>
+            <div class="alanf"><label for="fTel">Telefon</label><input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"><span class="uyari-yazi">Size ulaşabileceğimiz bir numara yazın.</span></div>
+          </div>
+          <div class="alanf"><label for="fKonu">Konu</label>
+            <select id="fKonu" name="konu"><option>Sipariş</option><option>Fiyat teklifi</option><option>Makine kiralama</option><option>Teslimat</option><option>Diğer</option></select>
+          </div>
+          <div class="alanf"><label for="fMesaj">Mesajınız</label><textarea id="fMesaj" name="mesaj" placeholder="Hangi malzemeye, ne kadar ihtiyacınız var?"></textarea><span class="uyari-yazi">Kısaca ne istediğinizi yazın.</span></div>
+          <button class="mesaj-gonder" type="submit">Mesajı gönder</button>
+          <p class="not-yazi">Bilgileriniz yalnızca sizinle iletişime geçmek için kullanılır.</p>
+        </form>
+        <div class="mesaj-tamam" id="tamam" role="status" aria-live="polite">
+          <h3>Mesajınız alınmıştır</h3>
+          <p id="tamamYazi"></p>
+          <p class="basvuru" id="tamamNo"></p>
+          <button type="button" id="yeniMesaj">Yeni mesaj yaz</button>
+        </div>
+      </div>
+      <div class="harita">
+        <iframe title="KEKO Ahmet deposunun haritadaki yeri" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=30.379%2C40.741%2C30.419%2C40.761&amp;layer=mapnik&amp;marker=40.751%2C30.399"></iframe>
+        <div class="alt">
+          <span>Harita depomuzun yaklaşık konumunu gösterir.</span>
+          <a href="https://www.openstreetmap.org/?mlat=40.751&amp;mlon=30.399#map=16/40.751/30.399" target="_blank" rel="noopener">Büyük haritada aç</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="kap">
+    <div>
+      <div class="marka">
+        <img src="logo.svg" alt="">
+        <div><b>KEKO Ahmet</b><small>İnşaat Malzemeleri</small></div>
+      </div>
+      <p class="telif">© 2026 KEKO Ahmet İnşaat Malzemeleri</p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <address><a class="adr-link" href="https://www.openstreetmap.org/?mlat=40.751&amp;mlon=30.399#map=16/40.751/30.399" target="_blank" rel="noopener">Hızırtepe Mah. Sanayi Cad. No: 12<br>Erenler, Sakarya</a><b><a href="tel:+902640000000">0 264 000 00 00</a></b></address>
+    </div>
+    <div>
+      <h4>Çalışma saatleri</h4>
+      <ul><li>Pazartesi – Cumartesi: 08:00 – 19:00</li><li>Pazar: Kapalı</li></ul>
+    </div>
+    <div>
+      <h4>Ürün grupları</h4>
+      <ul><li>Kaba yapı</li><li>Duvar ve sıva</li><li>Yalıtım</li><li>İnce iş ve boya</li></ul>
+    </div>
+  </div>
+  <div class="kunye">
+    <span class="etiket">Hazırlayan</span>
+    <span class="ders"><b>BTW1102 Kullanıcı Deneyimi Tasarımı</b> · Final projesi · Prof. Dr. Vehbi Türel</span>
+    <span class="yapan"><strong>Tolgahan Kabataş</strong><span class="no">260051050</span></span>
+    <span class="uyari">KEKO Ahmet İnşaat Malzemeleri hayali bir şirkettir, fiyatlar örnektir.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const f=document.getElementById('form'),yaz=document.getElementById('yaz');
+  const zorunlu=[['fAd',v=>v.trim().length>=3],['fTel',v=>v.replace(/\D/g,'').length>=10],['fMesaj',v=>v.trim().length>=5]];
+  zorunlu.forEach(([id])=>document.getElementById(id).addEventListener('input',e=>e.target.closest('.alanf').classList.remove('hata')));
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    let ilk=null;
+    zorunlu.forEach(([id,ok])=>{const el=document.getElementById(id),k=el.closest('.alanf'),gecerli=ok(el.value);k.classList.toggle('hata',!gecerli);if(!gecerli&&!ilk)ilk=el});
+    if(ilk){ilk.focus();return}
+    const ad=f.ad.value.trim().replace(/\s+/g,' ');
+    document.getElementById('tamamYazi').textContent=`Sayın ${ad}, mesajınız için teşekkür ederiz. Müşteri temsilcimiz en kısa sürede ${f.tel.value.trim()} numaralı telefondan sizinle iletişime geçecektir.`;
+    document.getElementById('tamamNo').textContent='Başvuru numaranız: KM-'+String(Math.floor(100000+Math.random()*900000));
+    yaz.classList.add('gitti');document.getElementById('yeniMesaj').focus();
+  });
+  document.getElementById('yeniMesaj').addEventListener('click',()=>{f.reset();yaz.classList.remove('gitti');document.getElementById('fAd').focus()});
+})();
+</script>
+<script src="fis.js"></script>
+</body>
+</html>

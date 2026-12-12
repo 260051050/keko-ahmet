@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakkımızda · KEKO Ahmet İnşaat Malzemeleri</title>
+<style>
+:root{
+  --kum:#F4F0E6;
+  --zeytin:#5B6B2F;
+  --zeytin-koyu:#4A5826;
+  --zeytin-acik:#E6EAD6;
+  --metin:#2A2E1F;
+  --soluk:#6B6A5C;
+  --cizgi:#E2DCCB;
+  --beyaz:#FFFFFF;
+  --tugla:#A9482A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--kum);color:var(--metin);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+:root{--gen:1680px;--yan:clamp(20px,4vw,64px)}
+.kap{max-width:var(--gen);margin:0 auto;padding:0 var(--yan)}
+
+:root{--serif:Georgia,"Noto Serif","Droid Serif","Times New Roman",serif}
+h1,h2{font-family:var(--serif)}
+/* Üst menü: ortada yüzen yarı saydam kapsül */
+header{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+nav{pointer-events:auto;display:flex;gap:clamp(18px,2.4vw,34px);padding:13px clamp(20px,2.6vw,32px);border-radius:999px;
+  background:rgba(244,240,230,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(40,44,28,.10);font-size:15px;font-weight:600;cursor:default;user-select:none}
+nav span,nav a{color:rgba(42,46,31,.62);text-decoration:none}
+nav a{cursor:pointer;transition:color .2s}
+nav a:hover{color:var(--metin)}
+nav .aktif{color:var(--metin)}
+
+.marka{display:flex;align-items:center;gap:12px;margin-right:auto}
+.marka img{height:46px}
+.marka b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.2}
+.marka small{display:block;font-size:12.5px;opacity:.75}
+
+
+.ust-etiket{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--zeytin);margin-bottom:14px}
+
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Tanıtım videosu */
+.tanitim{position:relative;height:100vh;height:100svh;min-height:520px;max-height:1100px;overflow:hidden;background:#23261E;color:#fff}
+.tanitim{background:#23261E url(gorseller/hero/kapak.webp) center/cover}
+.tanitim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.tanitim video.gorunur{opacity:1}
+.tanitim::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(24,26,18,.62) 0%,rgba(24,26,18,.25) 38%,rgba(24,26,18,0) 60%),linear-gradient(0deg,rgba(24,26,18,.55) 0%,rgba(24,26,18,0) 38%)}
+.tanitim-yazi{position:absolute;z-index:1;left:var(--yan);bottom:clamp(64px,10vh,112px);max-width:min(760px,60%)}
+.tanitim .ust-etiket{color:#C9D3A8}
+.tanitim h1{font-weight:400;font-size:clamp(44px,6.8vw,112px);line-height:1.02;letter-spacing:-.03em}
+.tanitim h1 em{font-style:italic;color:#D9E0BE}
+.tanitim p{margin-top:clamp(12px,1.6vw,20px);font-size:clamp(15px,1.25vw,18px);color:rgba(255,255,255,.85)}
+
+/* Tanıtım filmi */
+.film{margin-bottom:clamp(72px,9vw,136px)}
+.film-bas{margin-bottom:clamp(24px,3vw,40px);text-align:center}
+.film-bas h2{font-weight:400;font-size:clamp(36px,4.4vw,64px);line-height:1.05;letter-spacing:-.025em}
+.film-bas h2 em{font-style:italic;color:var(--zeytin-koyu)}
+.film-video{display:block;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:16/9;background:#23261E;border-radius:4px;box-shadow:0 2px 6px rgba(42,46,31,.08),0 30px 60px -30px rgba(42,46,31,.45)}
+
+/* Gövde */
+.alan{background:linear-gradient(180deg,#E9E4D4 0%,#E3E3CF 55%,#D5D9BA 100%);padding:clamp(56px,7vw,104px) 0 clamp(96px,11vw,150px)}
+.rakamlar{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,40px)}
+.rakam{border-top:1px solid rgba(74,88,38,.28);padding-top:clamp(16px,1.6vw,22px)}
+.rakam strong{display:block;font-weight:300;font-size:clamp(44px,5.4vw,84px);line-height:1;letter-spacing:-.04em;color:var(--zeytin-koyu);font-variant-numeric:tabular-nums}
+.rakam strong small{font-size:.42em;letter-spacing:0;margin-left:4px}
+.rakam span{display:block;margin-top:10px;color:var(--soluk);font-size:clamp(14px,1.1vw,16px)}
+.ilkeler{margin-top:clamp(72px,9vw,136px)}
+.ilkeler h2{font-weight:400;font-size:clamp(36px,4.4vw,64px);line-height:1.05;letter-spacing:-.025em;max-width:16ch}
+.ilke-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,40px);margin-top:clamp(32px,4vw,56px)}
+.ilke{border-top:1px solid rgba(74,88,38,.28);padding-top:18px}
+.ilke .no{font-size:13px;font-weight:600;color:rgba(74,88,38,.55);font-variant-numeric:tabular-nums}
+.ilke h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15;margin:12px 0 10px}
+.ilke p{color:var(--soluk);font-size:15px;max-width:42ch}
+
+/* Arama şeridi */
+.ara{position:relative;background:var(--zeytin-koyu);color:var(--kum)}
+.ara::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(48px,7vw,120px);background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path fill='%234A5826' d='M0,72 C220,-6 520,-10 780,46 C1010,96 1240,122 1440,92 L1440,120 L0,120 Z'/></svg>") no-repeat center bottom/100% 100%}
+.ara .kap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:clamp(36px,5vw,56px);padding-bottom:clamp(36px,5vw,56px)}
+.ara h2{font-weight:400;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;line-height:1.15}
+.ara p{color:rgba(244,240,230,.75);margin-top:6px}
+.ara .tel{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+
+footer{background:#23261E;color:var(--kum);padding:44px 0 48px}
+.kunye{max-width:calc(var(--gen) - 2*var(--yan));margin:36px auto 0;padding:24px 0 0;width:calc(100% - 2*var(--yan));border-top:1px solid rgba(244,240,230,.14);display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:40px;row-gap:6px}
+.kunye .etiket,.kunye .ders{font-size:13px;line-height:16px;align-self:start}
+.kunye .etiket{letter-spacing:.08em;text-transform:uppercase;color:rgba(244,240,230,.55)}
+.kunye .ders{text-align:right;color:rgba(244,240,230,.75)}
+.kunye .ders b{color:var(--kum);font-weight:600}
+.kunye .yapan,.kunye .uyari{align-self:last baseline}
+.yapan strong{font-size:22px;font-weight:700;color:#E8946C;letter-spacing:-.2px}
+.yapan .no{margin-left:10px;font-size:14px;color:rgba(244,240,230,.7);font-variant-numeric:tabular-nums}
+.kunye .uyari{text-align:right;font-size:12.5px;color:rgba(244,240,230,.45)}
+@media (max-width:700px){.kunye{grid-template-columns:1fr}.kunye .ders,.kunye .uyari{text-align:left}.kunye .ders{grid-row:3}.kunye .uyari{grid-row:4}}
+footer .kap{display:grid;grid-template-columns:1.3fr 1.2fr 1fr 1fr;gap:32px;font-size:14.5px}
+footer .marka img{height:40px}
+footer h4{font-size:14px;margin-bottom:10px}
+footer h4{color:var(--beyaz)}
+footer p,footer li{color:rgba(244,240,230,.75)}
+footer ul{list-style:none;display:grid;gap:4px}
+footer address{font-style:normal;color:rgba(244,240,230,.75);line-height:1.55}
+footer address b{display:block;margin-top:8px;color:var(--beyaz);font-weight:600;letter-spacing:.02em}
+.telif{font-size:13px;margin-top:16px}
+@media (max-width:900px){footer .kap{grid-template-columns:1fr 1fr;gap:28px 24px}.rakamlar{grid-template-columns:repeat(2,1fr);row-gap:32px}.ilke-liste{grid-template-columns:1fr;gap:28px}}
+@media (max-width:600px){
+  nav{gap:16px;padding:11px 18px;font-size:13.5px}
+  .tanitim{height:86svh;min-height:480px}
+  .tanitim-yazi{max-width:none;right:var(--yan);bottom:88px}
+    .tanitim::after{background:linear-gradient(0deg,rgba(24,26,18,.85) 0%,rgba(24,26,18,.45) 45%,rgba(24,26,18,0) 75%)}
+  footer{padding:36px 0 32px}
+  footer .kap{grid-template-columns:1fr 1fr;gap:24px 20px}
+  .kunye{margin-top:24px;padding-top:18px}
+}
+</style>
+<link rel="stylesheet" href="fis.css">
+</head>
+<body>
+
+<header>
+  <nav aria-label="Ana menü">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="urunler.html">Ürünler</a>
+    <a href="hakkimizda.html" class="aktif" aria-current="page">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+</header>
+
+<main>
+  <section class="tanitim" aria-label="Depomuzdan ve şantiyelerden kısa görüntüler">
+    <video class="kesit" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="kesit" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="tanitim-yazi">
+      <span class="ust-etiket">Hakkımızda</span>
+      <h1>Depomuz, aracımız, <em>ekibimiz.</em></h1>
+      <p>Erenler'deki depomuzdan şantiyenize.</p>
+    </div>
+  </section>
+
+  <section class="alan">
+    <div class="kap">
+      <div class="film">
+        <div class="film-bas">
+          <span class="ust-etiket">Tanıtım filmi</span>
+          <h2>30 saniyede <em>KEKO Ahmet.</em></h2>
+        </div>
+        <video class="film-video" controls preload="metadata" playsinline poster="gorseller/reklam-kapak.webp" aria-label="KEKO Ahmet tanıtım filmi">
+          <source src="gorseller/reklam.mp4" type="video/mp4">
+          <source src="gorseller/reklam.webm" type="video/webm">
+        </video>
+      </div>
+
+      <div class="rakamlar" aria-label="Rakamlarla KEKO Ahmet">
+        <div class="rakam"><strong data-say="25" data-ek="+">25+</strong><span>yıllık deneyim</span></div>
+        <div class="rakam"><strong data-say="4000" data-ek=" m²">4.000<small>m²</small></strong><span>kapalı ve açık depo alanı</span></div>
+        <div class="rakam"><strong data-say="8">8</strong><span>teslimat aracı ve forklift</span></div>
+        <div class="rakam"><strong data-say="12">12</strong><span>ürün grubu, hepsi stokta</span></div>
+      </div>
+
+      <div class="ilkeler">
+        <span class="ust-etiket">Nasıl çalışıyoruz</span>
+        <h2>Üç sözümüz var.</h2>
+        <div class="ilke-liste">
+          <div class="ilke"><span class="no">01</span><h3>Önce dinleriz</h3><p>Ne yapacağınızı anlatın. Malzemeyi işinize göre önerir, gereğinden fazlasını satmayız.</p></div>
+          <div class="ilke"><span class="no">02</span><h3>Söz verdiğimiz saatte</h3><p>Teslimat saatini siparişte birlikte belirleriz. Aracımız o saatte şantiyenizde olur.</p></div>
+          <div class="ilke"><span class="no">03</span><h3>Sattığımızın arkasındayız</h3><p>Hasarlı ya da hatalı gelen ürünü tartışmadan değiştiririz.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ara">
+    <div class="kap">
+      <div>
+        <h2>Projeniz için konuşalım.</h2>
+        <p>Depomuza uğrayın ya da bizi arayın.</p>
+      </div>
+      <a class="tel kopya" data-kopyala="0 264 000 00 00" href="tel:+902640000000">0 264 000 00 00</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="kap">
+    <div>
+      <div class="marka">
+        <img src="logo.svg" alt="">
+        <div><b>KEKO Ahmet</b><small>İnşaat Malzemeleri</small></div>
+      </div>
+      <p class="telif">© 2026 KEKO Ahmet İnşaat Malzemeleri</p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <address><a class="adr-link" href="https://www.openstreetmap.org/?mlat=40.751&amp;mlon=30.399#map=16/40.751/30.399" target="_blank" rel="noopener">Hızırtepe Mah. Sanayi Cad. No: 12<br>Erenler, Sakarya</a><b><a href="tel:+902640000000">0 264 000 00 00</a></b></address>
+    </div>
+    <div>
+      <h4>Çalışma saatleri</h4>
+      <ul><li>Pazartesi – Cumartesi: 08:00 – 19:00</li><li>Pazar: Kapalı</li></ul>
+    </div>
+    <div>
+      <h4>Ürün grupları</h4>
+      <ul><li>Kaba yapı</li><li>Duvar ve sıva</li><li>Yalıtım</li><li>İnce iş ve boya</li></ul>
+    </div>
+  </div>
+  <div class="kunye">
+    <span class="etiket">Hazırlayan</span>
+    <span class="ders"><b>BTW1102 Kullanıcı Deneyimi Tasarımı</b> · Final projesi · Prof. Dr. Vehbi Türel</span>
+    <span class="yapan"><strong>Tolgahan Kabataş</strong><span class="no">260051050</span></span>
+    <span class="uyari">KEKO Ahmet İnşaat Malzemeleri hayali bir şirkettir, fiyatlar örnektir.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Üst bölüm: 10 klipten rastgele 1-2 sn'lik kesitler, sert kesmelerle (her turda her klip bir kez)
+  const azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function(){
+    const KLIPLER=['depo-acilis','yola-cikis','vinc-palet','forklift','tugla-istif','cimento-torba','betoniyer','demir','yolda-kamyon','duvar-orme'];
+    const v=[...document.querySelectorAll('.tanitim .kesit')], bolum=document.querySelector('.tanitim');
+    if(azHareket||v.length<2)return;
+    const sure={};let torba=[],son=null,aktif=0,zaman=null,gorunur=true,calisiyor=false;
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    function sec(){
+      if(!torba.length){torba=[...KLIPLER];for(let i=torba.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[torba[i],torba[j]]=[torba[j],torba[i]]}if(torba[0]===son)torba.push(torba.shift())}
+      const k=torba.shift();son=k;const d=sure[k]||4,s=rnd(1,Math.min(2,d-.1));
+      return {k,s,bas:rnd(0,Math.max(0,d-s-.05))};
+    }
+    function hazirla(el,c){
+      return new Promise(res=>{
+        const yol='gorseller/hero/'+c.k+'.mp4';
+        const git=()=>{if(el.duration)sure[c.k]=el.duration;el.currentTime=Math.min(c.bas,Math.max(0,el.duration-c.s-.05));el.addEventListener('seeked',res,{once:true})};
+        if(!el.src.endsWith(yol)){el.src=yol;el.addEventListener('loadedmetadata',git,{once:true});el.load()}else git();
+      });
+    }
+    async function kes(){
+      if(!gorunur){calisiyor=false;return}
+      calisiyor=true;
+      const c=sec(),yeni=v[1-aktif];
+      await hazirla(yeni,c);await yeni.play().catch(()=>{});
+      yeni.classList.add('gorunur');v[aktif].classList.remove('gorunur');v[aktif].pause();aktif=1-aktif;
+      zaman=setTimeout(kes,c.s*1000);
+    }
+    new IntersectionObserver(([g])=>{gorunur=g.isIntersecting;if(gorunur){if(!calisiyor)kes()}else{clearTimeout(zaman);calisiyor=false;v.forEach(x=>x.pause())}},{threshold:.1}).observe(bolum);
+  })();
+
+  const sayilar=[...document.querySelectorAll('[data-say]')];
+  const yaz=(el,n)=>{const ek=el.dataset.ek||'';const t=Math.round(n).toLocaleString('tr-TR');el.innerHTML=ek.trim()==='m²'?t+'<small>m²</small>':t+ek};
+  if(azHareket)return;
+  sayilar.forEach(el=>yaz(el,0));
+  const io=new IntersectionObserver(gs=>gs.forEach(g=>{if(!g.isIntersecting)return;io.unobserve(g.target);const el=g.target,hedef=+el.dataset.say,b=performance.now(),S=1400;
+    (function ad(t){const p=Math.min(1,(t-b)/S),e=1-Math.pow(1-p,3);yaz(el,hedef*e);if(p<1)requestAnimationFrame(ad)})(b)}),{threshold:.4});
+  sayilar.forEach(el=>io.observe(el));
+})();
+</script>
+<script src="fis.js"></script>
+</body>
+</html>
