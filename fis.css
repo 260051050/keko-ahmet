@@ -1,7 +1,7 @@
 /* Sepet düğmesi */
 .sepet-dugme{position:fixed;top:14px;right:var(--yan);z-index:60;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;
   background:rgba(244,240,230,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(40,44,28,.10);color:var(--metin);cursor:pointer;transition:transform .15s}
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 24px rgba(27,42,29,.10);color:var(--metin);cursor:pointer;transition:transform .15s}
 .sepet-dugme:active{transform:scale(.94)}
 .sepet-dugme svg{width:22px;height:22px}
 .sepet-dugme:focus-visible{outline:2px solid var(--tugla);outline-offset:3px}
@@ -19,22 +19,22 @@
 .adet{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--zeytin-koyu);border-radius:4px;height:42px;margin-top:12px;background:var(--zeytin-koyu);color:var(--kum)}
 .adet button{width:42px;height:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .adet span{font-weight:700;font-variant-numeric:tabular-nums}
-.adet.kucuk{height:32px;margin:0;width:104px;background:transparent;color:var(--metin);border-color:rgba(42,46,31,.25)}
+.adet.kucuk{height:32px;margin:0;width:104px;background:transparent;color:var(--metin);border-color:rgba(27,42,29,.25)}
 .adet.kucuk button{width:32px;font-size:17px}
 
 /* Panel */
-.perde{position:fixed;inset:0;z-index:70;background:rgba(31,34,25,.38);opacity:0;pointer-events:none;transition:opacity .3s}
+.perde{position:fixed;inset:0;z-index:70;background:rgba(20,38,22,.38);opacity:0;pointer-events:none;transition:opacity .3s}
 .perde.acik{opacity:1;pointer-events:auto}
 .fis{position:fixed;z-index:71;top:0;right:0;bottom:0;width:min(440px,100vw);background:#FBF9F3;color:var(--metin);display:flex;flex-direction:column;
   transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:none}
-.fis.acik{transform:none;box-shadow:-20px 0 50px rgba(31,34,25,.18)}
-.fis-bas{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 16px;border-bottom:1px dashed rgba(42,46,31,.25)}
+.fis.acik{transform:none;box-shadow:-20px 0 50px rgba(20,38,22,.18)}
+.fis-bas{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 16px;border-bottom:1px dashed rgba(27,42,29,.25)}
 .fis-bas h2{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.02em}
 .fis-bas small{display:block;font-size:12.5px;color:var(--soluk);margin-top:2px}
 .kapat{width:38px;height:38px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--soluk);cursor:pointer;border-radius:4px}
-.kapat:hover{color:var(--metin);background:rgba(42,46,31,.06)}
+.kapat:hover{color:var(--metin);background:rgba(27,42,29,.06)}
 .fis-govde{flex:1;overflow-y:auto;padding:8px 24px 24px;overscroll-behavior:contain}
-.satir{display:grid;grid-template-columns:52px 1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(42,46,31,.1)}
+.satir{display:grid;grid-template-columns:52px 1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(27,42,29,.1)}
 .satir img{width:52px;height:52px;border-radius:3px;object-fit:cover;grid-row:span 2;background:#E4E7EA}
 .satir b{font-weight:600;font-size:14.5px;line-height:1.3}
 .satir .tutar{font-weight:700;font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -52,14 +52,14 @@
 .form-not{font-size:13px;color:var(--soluk);margin-bottom:14px}
 .alan-f{display:block;margin-bottom:12px}
 .alan-f span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
-.alan-f input,.alan-f textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid rgba(42,46,31,.25);border-radius:4px;background:#fff;color:var(--metin)}
+.alan-f input,.alan-f textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid rgba(27,42,29,.25);border-radius:4px;background:#fff;color:var(--metin)}
 .alan-f textarea{resize:vertical;min-height:70px}
-.alan-f input:focus,.alan-f textarea:focus{outline:none;border-color:var(--zeytin-koyu);box-shadow:0 0 0 3px rgba(74,88,38,.15)}
+.alan-f input:focus,.alan-f textarea:focus{outline:none;border-color:var(--zeytin-koyu);box-shadow:0 0 0 3px rgba(40,88,40,.15)}
 .alan-f .hata{display:none;color:var(--tugla);font-size:12.5px;font-weight:600;margin-top:4px}
 .alan-f.yanlis input{border-color:var(--tugla)}
 .alan-f.yanlis .hata{display:block}
 .gonder{width:100%;height:50px;margin-top:6px;border:0;border-radius:4px;background:var(--zeytin-koyu);color:var(--kum);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.gonder:hover{background:#3E4A1F}
+.gonder:hover{background:#1E4420}
 .gonder:focus-visible{outline:2px solid var(--tugla);outline-offset:2px}
 
 /* Başarılı */
@@ -68,7 +68,7 @@
 .tamam .isaret-t svg{width:30px;height:30px}
 .tamam h3{font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:8px}
 .tamam p{color:var(--soluk);font-size:15px;max-width:32ch;margin:0 auto}
-.tamam .no{display:inline-block;margin-top:18px;font-size:13px;color:var(--soluk);border:1px dashed rgba(42,46,31,.3);padding:6px 12px;border-radius:3px}
+.tamam .no{display:inline-block;margin-top:18px;font-size:13px;color:var(--soluk);border:1px dashed rgba(27,42,29,.3);padding:6px 12px;border-radius:3px}
 .tamam button{margin-top:26px}
 
 html{scrollbar-gutter:stable}
@@ -96,5 +96,5 @@ img,video{-webkit-user-drag:none}
 footer a,a.kopya,.adr-link{color:inherit;text-decoration:none;cursor:pointer}
 footer a:hover,a.kopya:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .ara-dugme.kopya:hover{text-decoration:none}
-.kopyalandi{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#F4F0E6;color:#2A2E1F;border:1px solid rgba(42,46,31,.18);font-size:14px;font-weight:600;padding:10px 18px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:opacity .2s,transform .2s}
+.kopyalandi{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#F4F0E6;color:#1B2A1D;border:1px solid rgba(27,42,29,.18);font-size:14px;font-weight:600;padding:10px 18px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:opacity .2s,transform .2s}
 .kopyalandi.goster{opacity:1;transform:translate(-50%,0)}
